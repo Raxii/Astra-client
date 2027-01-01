@@ -17,6 +17,11 @@ ASTRAL, y que este proyecto **no tiene relación con [Astral Client](https://www
 
 Para usarlo, empieza por el [manual](docs/MANUAL.md).
 
+## Comunidad
+
+¿Una idea, un fallo o una duda con el código? Escribe en **[nuestro Discord](https://discord.gg/beE8ZxupXU)**. Si quieres mandar un cambio,
+lee antes [cómo contribuir](CONTRIBUTING.md).
+
 ## Compilar
 
 Requisitos: Windows 10/11 x64 e Internet la primera vez. No hace falta instalar Java ni Gradle.
