@@ -2,7 +2,7 @@
 
 El launcher y el cliente Fabric tienen versiones independientes.
 
-## Sin publicar
+## 0.7.0, 1 de enero de 2027
 
 ### Launcher 0.7.0
 - Minecraft 26.3 se instala con ASTRAL.
