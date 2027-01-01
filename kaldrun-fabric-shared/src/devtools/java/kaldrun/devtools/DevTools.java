@@ -5,14 +5,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.server.IntegratedServer;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.level.GameRules;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.LevelSettings;
-import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
-import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import org.lwjgl.glfw.GLFW;
 
 /**
  * Automatiza el juego para obtener capturas y mediciones. Sólo lo carga la tarea {@code gameCheck}: no forma parte
@@ -79,9 +73,6 @@ public final class DevTools implements ClientModInitializer {
         }
         if (script.tick(minecraft, ticks++)) {
             System.out.println("DEVTOOLS FIN");
-            if (minecraft.level != null) {
-                minecraft.level.disconnect();
-            }
             DevCompat.leave(minecraft, new TitleScreen());
             minecraft.stop();
             ticks = Integer.MIN_VALUE;
@@ -89,20 +80,38 @@ public final class DevTools implements ClientModInitializer {
     }
 
     private static void create(Minecraft minecraft, boolean benchmark) {
-        LevelSettings settings = new LevelSettings(benchmark ? "bench" : "shots", GameType.CREATIVE, false,
-                Difficulty.NORMAL, true, new GameRules(), WorldDataConfiguration.DEFAULT);
-        DevCompat.create(minecraft, settings.levelName(), settings, new WorldOptions(20240613L, true, false),
-                registries -> benchmark ? WorldPresets.createNormalWorldDimensions(registries)
-                        : registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT)
-                        .createWorldDimensions());
+        DevCompat.create(minecraft, benchmark ? "bench" : "shots", !benchmark, new WorldOptions(20240613L, true, false));
     }
 
     static void command(Minecraft minecraft, String... commands) {
         IntegratedServer server = minecraft.getSingleplayerServer();
         server.execute(() -> {
             for (String command : commands) {
-                server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
+                server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), DevCompat.command(command));
             }
         });
+    }
+
+    static void mouse(Minecraft minecraft, int button) {
+        long window = DevCompat.window(minecraft);
+        var callback = GLFW.glfwSetMouseButtonCallback(window, null);
+        GLFW.glfwSetMouseButtonCallback(window, callback);
+        callback.invoke(window, button, GLFW.GLFW_PRESS, 0);
+        callback.invoke(window, button, GLFW.GLFW_RELEASE, 0);
+    }
+
+    static void cursor(Minecraft minecraft, double x, double y) {
+        long window = DevCompat.window(minecraft);
+        var callback = GLFW.glfwSetCursorPosCallback(window, null);
+        GLFW.glfwSetCursorPosCallback(window, callback);
+        callback.invoke(window, x, y);
+        callback.invoke(window, x, y); // el juego ignora el primer movimiento tras abrir una pantalla
+    }
+
+    static void key(Minecraft minecraft, int key, boolean down) {
+        long window = DevCompat.window(minecraft);
+        var callback = GLFW.glfwSetKeyCallback(window, null);
+        GLFW.glfwSetKeyCallback(window, callback);
+        callback.invoke(window, key, GLFW.glfwGetKeyScancode(key), down ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE, 0);
     }
 }

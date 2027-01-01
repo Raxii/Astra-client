@@ -8,6 +8,8 @@ twelvemonkeys = "3.15.3"
 # Última rama de Loom que funciona con un JDK 21 (1.18+ exige JDK 25).
 loom = "1.17.13"
 fabric-loader = "0.20.1"
+minecraft-v12111 = "1.21.11"
+fabric-api-v12111 = "0.141.7+1.21.11"
 minecraft-v1211 = "1.21.1"
 fabric-api-v1211 = "0.116.19+1.21.1"
 minecraft-v1201 = "1.20.1"
@@ -24,6 +26,8 @@ imageio-webp = { module = "com.twelvemonkeys.imageio:imageio-webp", version.ref 
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
 junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+minecraft-v12111 = { module = "com.mojang:minecraft", version.ref = "minecraft-v12111" }
+fabric-api-v12111 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api-v12111" }
 minecraft-v1211 = { module = "com.mojang:minecraft", version.ref = "minecraft-v1211" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 fabric-api-v1211 = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api-v1211" }

@@ -64,7 +64,7 @@ application {
 }
 
 // Los JAR del cliente se entregan junto al launcher, que no depende de su código.
-val clientProjects = listOf(":kaldrun-fabric-1.21.1", ":kaldrun-fabric-1.20.1")
+val clientProjects = listOf(":kaldrun-fabric-1.21.11", ":kaldrun-fabric-1.21.1", ":kaldrun-fabric-1.20.1")
 clientProjects.forEach { evaluationDependsOn(it) }
 val clientJars = tasks.register<Sync>("clientJars") {
     clientProjects.forEach { from(project(it).tasks.named("remapJar")) }

@@ -13,7 +13,7 @@ Requisitos: Windows 10 u 11 de 64 bits.
 
 1. En **Inicio**, pulsa **Conectar cuenta** y entra con la cuenta con la que compraste Minecraft. Sólo hace
    falta la primera vez.
-2. En **Versiones**, elige una. Las más jugadas salen primero. El HUD y los cosméticos están en 1.21.1 y 1.20.1.
+2. En **Versiones**, elige una. Las más jugadas salen primero. El HUD y los cosméticos están en 1.21.11, 1.21.1 y 1.20.1.
 3. En **Inicio**, elige si quieres el HUD de BedWars, SkyWars o Practice. Si no marcas ninguno, se usa el general.
 4. Pulsa **Jugar**. La primera vez descarga el juego; después lo abre. ASTRAL se cerrará al empezar la partida;
    puedes cambiarlo en **Ajustes**.

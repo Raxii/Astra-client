@@ -5,9 +5,9 @@ import com.mojang.math.Axis;
 import kaldrun.common.emote.Emote;
 import kaldrun.common.emote.EmoteWheel;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.client.player.LocalPlayer;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -19,13 +19,15 @@ public final class EmotePose {
     private EmotePose() {
     }
 
-    private static Emote current(Entity entity) {
+    private static Emote current(int entity) {
         KaldrunClientMod mod = KaldrunClientMod.get();
-        return mod == null || entity != Minecraft.getInstance().player ? null : mod.client.emotes.playing(System.nanoTime());
+        LocalPlayer player = Minecraft.getInstance().player;
+        return mod == null || player == null || entity != player.getId() ? null
+                : mod.client.emotes.playing(System.nanoTime());
     }
 
     /** Todos los jugadores comparten modelo y Minecraft no restaura estos valores en cada cuadro. */
-    public static void reset(PlayerModel<?> model) {
+    public static void reset(HumanoidModel<?> model) {
         for (ModelPart part : new ModelPart[] {model.head, model.body}) {
             part.x = 0;
             part.z = 0;
@@ -33,10 +35,11 @@ public final class EmotePose {
         }
     }
 
-    public static void model(Entity entity, PlayerModel<?> model) {
+    /** @param entity identificador de la entidad: desde 1.21.2 el modelo ya no la recibe entera */
+    public static boolean model(int entity, HumanoidModel<?> model) {
         Emote emote = current(entity);
         if (emote == null) {
-            return;
+            return false;
         }
         EmoteWheel wheel = KaldrunClientMod.get().client.emotes;
         float time = wheel.seconds(System.nanoTime());
@@ -48,12 +51,7 @@ public final class EmotePose {
         turn(model.rightLeg, emote.rotation(Emote.Bone.RIGHT_LEG, time), weight);
         turn(model.leftLeg, emote.rotation(Emote.Bone.LEFT_LEG, time), weight);
         bendAtHips(model);
-        model.hat.copyFrom(model.head);
-        model.jacket.copyFrom(model.body);
-        model.rightSleeve.copyFrom(model.rightArm);
-        model.leftSleeve.copyFrom(model.leftArm);
-        model.rightPants.copyFrom(model.rightLeg);
-        model.leftPants.copyFrom(model.leftLeg);
+        return true;
     }
 
     private static void turn(ModelPart part, float[] to, float weight) {
@@ -68,7 +66,7 @@ public final class EmotePose {
      * Minecraft gira el torso por el cuello. Aquí se gira por la cadera: el cuello se desplaza y arrastra cabeza y
      * hombros, de modo que las piernas siguen unidas al cuerpo.
      */
-    private static void bendAtHips(PlayerModel<?> model) {
+    private static void bendAtHips(HumanoidModel<?> model) {
         ModelPart body = model.body;
         if (body.xRot == 0 && body.yRot == 0 && body.zRot == 0) {
             return;
@@ -81,7 +79,7 @@ public final class EmotePose {
         }
     }
 
-    public static void root(Entity entity, PoseStack pose) {
+    public static void root(int entity, PoseStack pose) {
         Emote emote = current(entity);
         if (emote != null) {
             float time = KaldrunClientMod.get().client.emotes.seconds(System.nanoTime());

@@ -15,7 +15,7 @@ final class SampleGameView implements GameView {
     private final List<Item> equipment = Stream.of(Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS,
             Items.IRON_BOOTS, Items.IRON_SWORD).map(ItemStack::new).map(LiveGameView::item).toList();
     private final List<Effect> effects = List.of(
-            VersionCompat.effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 1800, 1)),
+            VersionCompat.effect(VersionCompat.speed(1800, 1)),
             VersionCompat.effect(new MobEffectInstance(MobEffects.REGENERATION, 600, 0)));
 
     @Override

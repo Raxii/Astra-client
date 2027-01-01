@@ -21,7 +21,7 @@ public final class VersionCatalog {
     public static final String DEFAULT_VERSION = "1.21.1";
 
     /**
-     * Más usadas según bStats (servidores, 2027-01-01) y las dos compatibles con el mod. bStats registra
+     * Más usadas según bStats (servidores, 2027-01-01) y las compatibles con el mod. bStats registra
      * 1.8.8 porque es la última versión de servidor de esa rama; los jugadores usan 1.8.9.
      */
     private static final List<String> FEATURED = List.of("26.3", "1.21.11", "26.2", "26.4.1", "26.1.2",

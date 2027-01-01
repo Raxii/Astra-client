@@ -6,6 +6,7 @@ plugins {
 extra["minecraftVersion"] = libs.versions.minecraft.v1211.get()
 extra["javaVersion"] = 21
 extra["fontSize"] = 9.0
+extra["classic"] = true
 
 dependencies {
     minecraft(libs.minecraft.v1211)

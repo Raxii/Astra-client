@@ -19,6 +19,14 @@ abstract class PlayerModelMixin {
     @Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     private void kaldrun$emote(LivingEntity entity, float limbSwing, float limbSwingAmount, float age, float headYaw,
                                float headPitch, CallbackInfo callback) {
-        EmotePose.model(entity, (PlayerModel<?>) (Object) this);
+        PlayerModel<?> model = (PlayerModel<?>) (Object) this;
+        if (EmotePose.model(entity.getId(), model)) {
+            model.hat.copyFrom(model.head);
+            model.jacket.copyFrom(model.body);
+            model.rightSleeve.copyFrom(model.rightArm);
+            model.leftSleeve.copyFrom(model.leftArm);
+            model.rightPants.copyFrom(model.rightLeg);
+            model.leftPants.copyFrom(model.leftLeg);
+        }
     }
 }

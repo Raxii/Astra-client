@@ -7,7 +7,7 @@
 | `kaldrun-launcher` | Aplicación JavaFX para Windows (Java 21), con Hub, rendimiento y Skin Studio | JavaFX | Hecho |
 | `kaldrun-client-common` | HUD, módulos, menús, cosméticos y emotes sin Minecraft (Java 17) | — | Hecho |
 | `kaldrun-fabric-shared` | Código y recursos Fabric comunes; no es un proyecto Gradle | — | Hecho |
-| `kaldrun-fabric-1.21.1`, `kaldrun-fabric-1.20.1` | Compilan el código compartido contra su versión | common | Hecho |
+| `kaldrun-fabric-1.21.11`, `kaldrun-fabric-1.21.1`, `kaldrun-fabric-1.20.1` | Compilan el código compartido contra su versión | common | Hecho |
 | `kaldrun-cosmetic-engine` | Modelos y metadatos de los cosméticos | — | Hecho |
 | `installer` | Inno Setup, icono y licencias | launcher | Hecho |
 | `branding` | Imágenes originales y generadores de las de Inicio y del menú del juego | — | Hecho |
@@ -16,7 +16,7 @@
 El HUD, los emotes y el Skin Studio no son módulos aparte: cada uno tiene un solo consumidor y separarlos sólo añadiría
 configuración. `kaldrun-fabric-shared` se añade a la
 estructura pedida para no duplicar clases entre versiones: lo que dependa de una API que cambió va en
-el `src/` de cada versión.
+el `src/` de cada versión, y lo que comparten las anteriores a 1.21.2, en `kaldrun-fabric-shared/src/classic`.
 
 El launcher y el mod no comparten código. El launcher recibe el JAR del mod como archivo, en
 la carpeta `client`, así que cada uno se actualiza por separado (`launcher_version` y `client_version`).

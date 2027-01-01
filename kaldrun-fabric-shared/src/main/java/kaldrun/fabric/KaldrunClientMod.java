@@ -1,6 +1,5 @@
 package kaldrun.fabric;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import kaldrun.common.KaldrunClient;
 import kaldrun.common.ui.EmoteWheelScreen;
 import kaldrun.common.ui.MenuScreen;
@@ -9,14 +8,12 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,7 +25,6 @@ import java.io.UncheckedIOException;
 public final class KaldrunClientMod implements ClientModInitializer {
 
     static final Logger LOGGER = LoggerFactory.getLogger("kaldrun");
-    private static final String KEYS = "key.categories.kaldrun";
 
     private static KaldrunClientMod instance;
 
@@ -56,8 +52,7 @@ public final class KaldrunClientMod implements ClientModInitializer {
     }
 
     private static KeyMapping key(String id, int code) {
-        return KeyBindingHelper.registerKeyBinding(
-                new KeyMapping("key.kaldrun." + id, InputConstants.Type.KEYSYM, code, KEYS));
+        return KeyBindingHelper.registerKeyBinding(VersionCompat.key("key.kaldrun." + id, code));
     }
 
     @Override
@@ -67,11 +62,7 @@ public final class KaldrunClientMod implements ClientModInitializer {
         HudRenderCallback.EVENT.register((graphics, ignored) -> renderHud(graphics));
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         ClientLifecycleEvents.CLIENT_STOPPING.register(minecraft -> endSession());
-        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
-            if (renderer instanceof PlayerRenderer players) {
-                helper.register(new CosmeticLayer(players, this));
-            }
-        });
+        CosmeticLayer.register(this);
         MenuButton.register(this);
         LOGGER.info("Cliente iniciado con {} módulos", client.modules.all().size());
     }
@@ -107,6 +98,18 @@ public final class KaldrunClientMod implements ClientModInitializer {
                 && !VersionCompat.isDebugVisible(minecraft);
     }
 
+    /** Sólo escucha: no cambia ni repite la pulsación. */
+    public void countClick(int button) {
+        if (Minecraft.getInstance().screen != null) {
+            return;
+        }
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            client.leftClicks.click(System.nanoTime());
+        } else if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+            client.rightClicks.click(System.nanoTime());
+        }
+    }
+
     private void tick(Minecraft minecraft) {
         LocalPlayer player = minecraft.player;
         if (client.sprint.isEnabled() != sprintToggled) {
@@ -136,7 +139,7 @@ public final class KaldrunClientMod implements ClientModInitializer {
             host.open(new EmoteWheelScreen(client.emotes, host));
         }
         tickEmote(minecraft, player);
-        CosmeticLayer.tickTrail(client.wardrobe.trail(), player);
+        Cosmetics.tickTrail(client.wardrobe.trail(), player);
     }
 
     void startEmote(kaldrun.common.emote.Emote emote) {

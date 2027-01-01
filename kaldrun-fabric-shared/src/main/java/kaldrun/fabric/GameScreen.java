@@ -3,8 +3,11 @@ package kaldrun.fabric;
 import kaldrun.common.ui.EmoteWheelScreen;
 import kaldrun.common.ui.HudEditorScreen;
 import kaldrun.common.ui.UiScreen;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+
+import java.util.function.Predicate;
 
 /** Muestra una {@link UiScreen} en Minecraft. */
 final class GameScreen extends VersionScreen {
@@ -40,59 +43,50 @@ final class GameScreen extends VersionScreen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    void draw(GuiGraphics graphics, int mouseX, int mouseY) {
         if (minecraft.level == null) {
             graphics.fill(0, 0, width, height, 0xFF0B0C10); // en el menú principal no hay mundo detrás
         }
-        // Por encima de los objetos que dibuja el HUD.
-        graphics.pose().pushPose();
-        graphics.pose().translate(0, 0, 300);
         ui.render(new GuiCanvas(graphics, font), mouseX, mouseY);
-        graphics.pose().popPose();
     }
 
     @Override
-    public boolean mouseClicked(double x, double y, int button) {
+    void clicked(double x, double y, int button) {
         ui.click((int) x, (int) y, button);
-        return true;
     }
 
     @Override
-    public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
+    void dragged(double x, double y) {
         ui.drag((int) x, (int) y);
-        return true;
     }
 
     @Override
-    public boolean mouseReleased(double x, double y, int button) {
+    void released() {
         ui.release();
-        return true;
     }
 
     @Override
-    boolean scrolled(double x, double y, double amount) {
+    void scrolled(double x, double y, double amount) {
         ui.scroll((int) x, (int) y, amount);
-        return true;
     }
 
     @Override
-    public boolean keyPressed(int key, int scanCode, int modifiers) {
-        return ui.key(key) || super.keyPressed(key, scanCode, modifiers);
+    boolean pressed(int key) {
+        return ui.key(key);
     }
 
     @Override
-    public boolean keyReleased(int key, int scanCode, int modifiers) {
-        if (ui instanceof EmoteWheelScreen wheel && mod.emoteKey.matches(key, scanCode)) {
+    boolean released(Predicate<KeyMapping> key) {
+        if (ui instanceof EmoteWheelScreen wheel && key.test(mod.emoteKey)) {
             wheel.confirm();
             return true;
         }
-        return super.keyReleased(key, scanCode, modifiers);
+        return false;
     }
 
     @Override
-    public boolean charTyped(char character, int modifiers) {
+    void typed(char character) {
         ui.type(character);
-        return true;
     }
 
     @Override

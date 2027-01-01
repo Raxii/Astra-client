@@ -2,7 +2,6 @@ package kaldrun.fabric;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.SharedConstants;
 import org.lwjgl.opengl.GL11;
 import kaldrun.common.emote.Emote;
 import kaldrun.common.hud.GameView;
@@ -101,7 +100,7 @@ public final class MinecraftHost implements UiHost {
         values.put(get("kaldrun.stats.uptime"), minutes + " min");
         values.put(get("kaldrun.stats.gpu"), String.valueOf(GL11.glGetString(GL11.GL_RENDERER)));
         values.put("Java", System.getProperty("java.version"));
-        values.put("Minecraft", SharedConstants.getCurrentVersion().getName());
+        values.put("Minecraft", VersionCompat.gameVersion());
         return values;
     }
 
@@ -161,7 +160,7 @@ public final class MinecraftHost implements UiHost {
         player.yHeadRotO = facing;
         float scale = Math.min(height / PLAYER_HEIGHT, width / 1.9f);
         try {
-            VersionCompat.renderEntity(((GuiCanvas) canvas).graphics, x + width / 2, y + height - Math.round(scale * 0.35f),
+            VersionCompat.renderEntity(((GuiCanvas) canvas).graphics, x, y, width, height, Math.round(scale * 0.35f),
                     Math.round(scale), new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.12f), player);
         } finally {
             player.yBodyRot = body;

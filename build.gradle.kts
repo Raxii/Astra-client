@@ -31,6 +31,8 @@ configure(subprojects.filter { it.name.startsWith("kaldrun-fabric-") }) {
         val javaVersion = extra["javaVersion"] as Int
         val fontSize = extra["fontSize"] as Double
         val shared = rootProject.file("kaldrun-fabric-shared/src/main")
+        // Dibujo, teclado y modelos como eran antes de Minecraft 1.21.2.
+        val classic = extra.has("classic")
 
         extensions.configure<BasePluginExtension> {
             archivesName = "kaldrun-fabric-mc$minecraftVersion"
@@ -39,6 +41,9 @@ configure(subprojects.filter { it.name.startsWith("kaldrun-fabric-") }) {
         val main = sourceSets.named("main") {
             java.srcDir(shared.resolve("java"))
             resources.srcDir(shared.resolve("resources"))
+            if (classic) {
+                java.srcDir(shared.resolveSibling("classic/java"))
+            }
         }
         // Mod de desarrollo para capturas y mediciones. Va en un JAR aparte que nunca se distribuye.
         val devtools = sourceSets.create("devtools") {

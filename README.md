@@ -49,7 +49,7 @@ El launcher ofrece las 105 versiones publicadas, de la 1.0 a la más reciente, c
 
 | Etiqueta | Qué incluye |
 |---|---|
-| Con ASTRAL | Fabric y el mod ASTRAL: 1.21.1 y 1.20.1 |
+| Con ASTRAL | Fabric y el mod ASTRAL: 1.21.11, 1.21.1 y 1.20.1 |
 | Fabric | Fabric, para añadir tus propios mods: desde la 1.14 |
 | Sin mods | Minecraft original: anteriores a la 1.14 |
 

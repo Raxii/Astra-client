@@ -21,7 +21,7 @@ abstract class PlayerRendererMixin {
     private void kaldrun$push(AbstractClientPlayer player, float yaw, float partialTick, PoseStack pose,
                               MultiBufferSource buffers, int light, CallbackInfo callback) {
         pose.pushPose();
-        EmotePose.root(player, pose);
+        EmotePose.root(player.getId(), pose);
     }
 
     @Inject(method = RENDER, at = @At("RETURN"))

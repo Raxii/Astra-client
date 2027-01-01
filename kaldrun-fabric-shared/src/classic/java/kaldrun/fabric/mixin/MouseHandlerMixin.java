@@ -16,15 +16,8 @@ abstract class MouseHandlerMixin {
     @Inject(method = "onPress", at = @At("HEAD"))
     private void kaldrun$count(long window, int button, int action, int modifiers, CallbackInfo callback) {
         KaldrunClientMod mod = KaldrunClientMod.get();
-        Minecraft minecraft = Minecraft.getInstance();
-        if (mod == null || action != GLFW.GLFW_PRESS || minecraft.screen != null
-                || window != minecraft.getWindow().getWindow()) {
-            return;
-        }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            mod.client.leftClicks.click(System.nanoTime());
-        } else if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
-            mod.client.rightClicks.click(System.nanoTime());
+        if (mod != null && action == GLFW.GLFW_PRESS && window == Minecraft.getInstance().getWindow().getWindow()) {
+            mod.countClick(button);
         }
     }
 }

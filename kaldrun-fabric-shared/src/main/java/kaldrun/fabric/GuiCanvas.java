@@ -1,29 +1,21 @@
 package kaldrun.fabric;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import kaldrun.common.hud.HudCanvas;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Dibuja en la interfaz de Minecraft. */
-final class GuiCanvas implements HudCanvas {
+final class GuiCanvas extends VersionCanvas {
 
-    private static final Style REGULAR = Style.EMPTY.withFont(VersionCompat.id("inter"));
-    private static final Style STRONG = Style.EMPTY.withFont(VersionCompat.id("inter_semibold"));
+    private static final Style REGULAR = font("inter");
+    private static final Style STRONG = font("inter_semibold");
 
-    private static final ResourceLocation ICONS = VersionCompat.id("textures/gui/icons.png");
-    private static final ResourceLocation SIDE = VersionCompat.id("textures/gui/side.png");
-
-    final GuiGraphics graphics;
     private final Font font;
 
     GuiCanvas(GuiGraphics graphics, Font font) {
-        this.graphics = graphics;
+        super(graphics);
         this.font = font;
     }
 
@@ -60,46 +52,6 @@ final class GuiCanvas implements HudCanvas {
     public void item(Object stack, int x, int y) {
         graphics.renderItem((ItemStack) stack, x, y);
         graphics.renderItemDecorations(font, (ItemStack) stack, x, y, "");
-    }
-
-    @Override
-    public void effect(Object effect, int x, int y) {
-        graphics.blit(x, y, 0, 18, 18, VersionCompat.effectSprite(Minecraft.getInstance(), effect));
-    }
-
-    @Override
-    public void icon(Icon icon, int x, int y, int size, int color) {
-        RenderSystem.enableBlend();
-        graphics.setColor((color >> 16 & 255) / 255f, (color >> 8 & 255) / 255f, (color & 255) / 255f, (color >>> 24) / 255f);
-        graphics.blit(ICONS, x, y, size, size, icon.ordinal() % 4 * 64, icon.ordinal() / 4 * 64, 64, 64, 256, 256);
-        graphics.setColor(1, 1, 1, 1);
-        RenderSystem.disableBlend();
-    }
-
-    @Override
-    public void side(int x, int y, int width, int height) {
-        // Se ancla abajo, donde está el planeta.
-        graphics.blit(SIDE, x, y, width, height, 0, 540 - height * 2, width * 2, height * 2, 212, 540);
-    }
-
-    @Override
-    public void push() {
-        graphics.pose().pushPose();
-    }
-
-    @Override
-    public void translate(float x, float y) {
-        graphics.pose().translate(x, y, 0);
-    }
-
-    @Override
-    public void scale(float factor) {
-        graphics.pose().scale(factor, factor, 1);
-    }
-
-    @Override
-    public void pop() {
-        graphics.pose().popPose();
     }
 
     @Override

@@ -1,7 +1,6 @@
 package kaldrun.fabric;
 
 import kaldrun.common.hud.GameView;
-import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -9,6 +8,7 @@ import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,6 +28,8 @@ final class LiveGameView implements GameView {
             Supply.IRON, Items.IRON_INGOT, Supply.GOLD, Items.GOLD_INGOT, Supply.DIAMOND, Items.DIAMOND,
             Supply.EMERALD, Items.EMERALD, Supply.BLOCKS, Items.WHITE_WOOL, Supply.ARROWS, Items.ARROW,
             Supply.GOLDEN_APPLES, Items.GOLDEN_APPLE, Supply.ENDER_PEARLS, Items.ENDER_PEARL, Supply.TNT, Items.TNT);
+    private static final List<EquipmentSlot> ARMOR =
+            List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
     private static final Map<Supply, ItemStack> STACKS = new EnumMap<>(Supply.class);
 
     static Object supplyIcon(Supply supply) {
@@ -87,14 +89,16 @@ final class LiveGameView implements GameView {
     @Override
     public String biome() {
         return player().level().getBiome(player().blockPosition()).unwrapKey()
-                .map(k -> net.minecraft.client.resources.language.I18n.get(Util.makeDescriptionId("biome", k.location())))
+                .map(k -> net.minecraft.client.resources.language.I18n.get(VersionCompat.biomeKey(k)))
                 .orElse("");
     }
 
     @Override
     public List<Item> equipment() {
-        List<ItemStack> stacks = new ArrayList<>(player().getInventory().armor);
-        java.util.Collections.reverse(stacks); // Minecraft los guarda de las botas al casco
+        List<ItemStack> stacks = new ArrayList<>();
+        for (EquipmentSlot slot : ARMOR) {
+            stacks.add(player().getItemBySlot(slot));
+        }
         stacks.add(player().getMainHandItem());
         stacks.add(player().getOffhandItem());
         return stacks.stream().filter(s -> !s.isEmpty()).map(LiveGameView::item).toList();

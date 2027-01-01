@@ -7,6 +7,13 @@ El launcher y el cliente Fabric tienen versiones independientes.
 ### Launcher 0.6.0
 - Jugar sin Internet, para un solo jugador, con la cuenta Premium recordada y versiones ya descargadas.
 - Guía para llevar el cliente a otras versiones de Minecraft, en `CONTRIBUTING.md`.
+- Minecraft 1.21.11 se instala con ASTRAL.
+
+### Cliente 0.4.0
+- Minecraft 1.21.11: HUD, menú, editor, cosméticos y emotes, igual que en 1.21.1 y 1.20.1.
+- «Hojas y efectos detallados» controla en 1.21.11 las hojas y el viñeteado: esa versión repartió el modo de gráficos en varias
+  opciones.
+- El código anterior a 1.21.2 pasa a `kaldrun-fabric-shared/src/classic`.
 
 ## 0.5.0, 1 de enero de 2027
 

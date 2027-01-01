@@ -22,7 +22,7 @@ final class GameVideoSettings implements VideoSettings {
             case SIMULATION_DISTANCE -> o.simulationDistance().get();
             case ENTITY_DISTANCE -> (int) Math.round(o.entityDistanceScaling().get() * 100);
             case MAX_FPS -> o.framerateLimit().get();
-            case FANCY -> Math.min(1, o.graphicsMode().get().ordinal()); // «Fabulosos» cuenta como detallados
+            case FANCY -> VersionCompat.isFancy(o) ? 1 : 0;
             case CLOUDS -> o.cloudStatus().get().ordinal();
             case PARTICLES -> ((Enum<?>) o.particles().get()).ordinal();
             case SMOOTH_LIGHTING -> o.ambientOcclusion().get() ? 1 : 0;
@@ -43,7 +43,7 @@ final class GameVideoSettings implements VideoSettings {
             case SIMULATION_DISTANCE -> o.simulationDistance().set(value);
             case ENTITY_DISTANCE -> o.entityDistanceScaling().set(value / 100.0);
             case MAX_FPS -> o.framerateLimit().set(value);
-            case FANCY -> choose(o.graphicsMode(), value);
+            case FANCY -> VersionCompat.setFancy(o, value == 1);
             case CLOUDS -> choose(o.cloudStatus(), value);
             case PARTICLES -> choose(o.particles(), value);
             case SMOOTH_LIGHTING -> o.ambientOcclusion().set(value == 1);

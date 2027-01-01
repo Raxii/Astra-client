@@ -25,19 +25,20 @@ La mayor parte no cambia:
 | Módulo | Contenido | ¿Cambia? |
 |---|---|---|
 | `kaldrun-client-common` | Lógica del HUD, menús, emotes y configuración, sin Minecraft | No |
-| `kaldrun-fabric-shared` | Unión con Minecraft: dibujo, mixins y pantallas | Sólo si la versión cambió lo que usa |
-| `kaldrun-fabric-<versión>` | `VersionCompat` y `VersionScreen`, unas 100 líneas | Sí, uno por versión |
+| `kaldrun-fabric-shared/src/main` | Unión con Minecraft común a todas las versiones | Sólo si la versión cambió lo que usa |
+| `kaldrun-fabric-shared/src/classic` | Dibujo, teclado, modelos y mixins hasta 1.21.1. Se activa con `extra["classic"] = true` | No |
+| `kaldrun-fabric-<versión>` | Lo propio de la versión: unas 100 líneas hasta 1.21.1 y unas 400 en 1.21.11 | Sí, uno por versión |
 
 1. En `gradle/libs.versions.toml`, añade la versión de Minecraft y la de Fabric API que le corresponde.
-2. Copia `kaldrun-fabric-1.21.1` con el nombre nuevo, cambia su `build.gradle.kts` e inclúyelo en `settings.gradle.kts` y en
+2. Copia el módulo de la versión más parecida (`kaldrun-fabric-1.21.11` a partir de 1.21.2) con el nombre nuevo, cambia su `build.gradle.kts` e inclúyelo en `settings.gradle.kts` y en
    `clientProjects`, de `kaldrun-launcher/build.gradle.kts`.
 3. Compila con `.\scripts\build.ps1 :kaldrun-fabric-<versión>:build`. Cada error señala algo que Minecraft cambió. Lo que sea
    distinto entre versiones se mueve de `kaldrun-fabric-shared` a `VersionCompat`; no se copia el módulo entero.
-4. Revisa los mixins de `kaldrun-fabric-shared`: si cambió el método que modifican, fallan al abrir el juego y no al compilar.
+4. Revisa los mixins: si cambió el método que modifican, fallan al abrir el juego y no al compilar.
 5. Registra la versión en `ClientMod.VERSIONS` y `ClientMod.COMPILED`, con el SHA-256 de Fabric API que publica su Maven.
 6. Pruébala: `.\scripts\build.ps1 :kaldrun-launcher:gameCheck --args="run <versión>"` la abre y `--args="shots <versión>"` hace
-   capturas del HUD, los menús, los cosméticos y los emotes.
+   capturas del HUD, los menús, los cosméticos, los emotes y la respuesta al ratón y al teclado.
 7. Actualiza el manual, `docs/PLAN.md` y `CHANGELOG.md`.
 
-Cuanto más lejos de 1.21.1, más trabajo. Las 26.x necesitan además compilar con JDK 25 y una versión más nueva de Loom. 1.8.9 no tiene
+Cuanto más lejos de una versión ya hecha, más trabajo. Las 26.x necesitan además compilar con JDK 25 y una versión más nueva de Loom. 1.8.9 no tiene
 Fabric oficial: necesita otro cargador y su propia unión con el juego.
