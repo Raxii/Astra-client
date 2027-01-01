@@ -2,7 +2,9 @@
 
 El launcher y el cliente Fabric tienen versiones independientes.
 
-## Sin publicar
+## 0.5.0, 1 de enero de 2027
+
+Primera versión publicada.
 
 ### Launcher 0.5.0
 - Activado el inicio de sesión: **Conectar cuenta** abre la página de Microsoft en una ventana de ASTRAL, o el navegador con un

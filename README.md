@@ -3,9 +3,17 @@
 Launcher y cliente PvP para Minecraft Java Edition, con cosméticos propios. Gratuito, sin
 publicidad y de código abierto.
 
-> **Estado: 0.5.0, sin publicar.** Funcionan el launcher, el HUD PvP, el Hub, el rendimiento, el editor de skins, los
-> cosméticos, los emotes y el instalador. También el [inicio de sesión](docs/AUTENTICACION.md) y jugar con una cuenta Premium. El nombre tiene un
-> [conflicto](docs/NOMBRES.md) por resolver antes de publicar.
+## Descargar
+
+**[Descargar ASTRAL para Windows](https://github.com/Raxii/Astra-client/releases/latest)** (10 u 11 de 64 bits). Abre el archivo
+`-instalador.exe`; no hace falta tener Java ni permisos de administrador. Para jugar necesitas una cuenta con licencia de Minecraft: Java
+Edition.
+
+El instalador no lleva firma digital, así que Windows puede avisar de un editor desconocido. Cada versión publica su SHA-256 para
+comprobarlo.
+
+Ten en cuenta que el inicio de sesión usa el [identificador del launcher oficial](docs/AUTENTICACION.md), que Microsoft no ha autorizado para
+ASTRAL, y que este proyecto **no tiene relación con [Astral Client](https://www.astralclient.fun/)** ([detalles](docs/NOMBRES.md)).
 
 Para usarlo, empieza por el [manual](docs/MANUAL.md).
 
