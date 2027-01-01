@@ -1,0 +1,15 @@
+{
+  "id": "crystal_wings",
+  "name": "Alas de cristal",
+  "description": "Fragmentos de cristal dispuestos como alas.",
+  "author": "ASTRAL",
+  "version": "1.0.0",
+  "category": "decorative",
+  "slot": "back",
+  "anchor": "body",
+  "file": "model.glb",
+  "sha256": "f807bf9d52fa6e0c3559db83526bde613515933bcb2dc1526dcc71c5a4dea422",
+  "triangles": 180,
+  "license": "MIT",
+  "published": "2027-01-01"
+}

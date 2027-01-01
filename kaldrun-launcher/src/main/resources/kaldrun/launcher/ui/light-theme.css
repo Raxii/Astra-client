@@ -1,0 +1,39 @@
+/* Tema claro. Única fuente de sus colores. */
+.root {
+    -k-bg: #FFFFFF;
+    -k-bg-alt: #F7F8FA;
+    -k-surface: #FFFFFF;
+    -k-hover: #EFF0F4;
+    -k-track: #EFF0F4;
+    -k-thumb: #FFFFFF;
+    -k-text: #171923;
+    -k-muted: #626977;
+    -k-border: #E3E5EB;
+    -k-control-border: #8A91A0;
+    -k-accent: #6A58CF;
+    -k-accent-hover: #5A48BF;
+    -k-accent-soft: #EEEBFB;
+    -k-on-accent: #FFFFFF;
+    -k-danger: #B3261E;
+    -k-warning: #8A5300;
+}
+
+/* La escena de Inicio es oscura en los dos temas: copia de dark-theme.css, y una prueba comprueba que coincida. */
+.stage {
+    -k-bg: #101115;
+    -k-bg-alt: #17191F;
+    -k-surface: #1D2027;
+    -k-hover: #252932;
+    -k-track: #1D2027;
+    -k-thumb: #343945;
+    -k-text: #F5F5F7;
+    -k-muted: #A0A5B1;
+    -k-border: #2B2E37;
+    -k-control-border: #6F7584;
+    -k-accent: #A08CF8;
+    -k-accent-hover: #B3A3FA;
+    -k-accent-soft: #28243F;
+    -k-on-accent: #14121F;
+    -k-danger: #FF9087;
+    -k-warning: #F0BE6A;
+}

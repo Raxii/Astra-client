@@ -1,0 +1,19 @@
+/* Tema oscuro. Única fuente de sus colores. */
+.root {
+    -k-bg: #101115;
+    -k-bg-alt: #17191F;
+    -k-surface: #1D2027;
+    -k-hover: #252932;
+    -k-track: #1D2027;
+    -k-thumb: #343945;
+    -k-text: #F5F5F7;
+    -k-muted: #A0A5B1;
+    -k-border: #2B2E37;
+    -k-control-border: #6F7584;
+    -k-accent: #A08CF8;
+    -k-accent-hover: #B3A3FA;
+    -k-accent-soft: #28243F;
+    -k-on-accent: #14121F;
+    -k-danger: #FF9087;
+    -k-warning: #F0BE6A;
+}

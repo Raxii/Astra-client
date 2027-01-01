@@ -1,0 +1,15 @@
+{
+  "id": "orbital_halo",
+  "name": "Halo orbital",
+  "description": "Aro luminoso con tres pequeños planetas en órbita.",
+  "author": "ASTRAL",
+  "version": "1.0.0",
+  "category": "decorative",
+  "slot": "head",
+  "anchor": "head",
+  "file": "model.glb",
+  "sha256": "5775ec89e1c86ab9d4de6c3852c0c15677ad46d3082d895c7abc6d491b9cd025",
+  "triangles": 572,
+  "license": "MIT",
+  "published": "2027-01-01"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ringed_companion",
+  "name": "Compañero anillado",
+  "description": "Planeta con anillos que flota junto al hombro.",
+  "author": "ASTRAL",
+  "version": "1.0.0",
+  "category": "decorative",
+  "slot": "companion",
+  "anchor": "body",
+  "file": "model.glb",
+  "sha256": "91dcecf118eed52f21c9b35fca856236b57f1f1c474a84946126a8ecb2e694a0",
+  "triangles": 572,
+  "license": "MIT",
+  "published": "2027-01-01"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "comet_thruster",
+  "name": "Propulsor cometa",
+  "description": "Mochila con dos propulsores. Sólo decorativa.",
+  "author": "ASTRAL",
+  "version": "1.0.0",
+  "category": "decorative",
+  "slot": "back",
+  "anchor": "body",
+  "file": "model.glb",
+  "sha256": "bd2b83875f8aa6fc6b534d346845e8099000ea4a03e4e492782dfffde34ea6c3",
+  "triangles": 420,
+  "license": "MIT",
+  "published": "2027-01-01"
+}

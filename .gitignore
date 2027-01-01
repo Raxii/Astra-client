@@ -1,0 +1,18 @@
+# Compilación
+.gradle/
+build/
+dist/
+run/
+# JDK portátil descargado por scripts/build.ps1
+.tools/
+# IDE
+.idea/
+*.iml
+.vscode/
+bin/
+# Registros y volcados
+*.log
+hs_err_pid*.log
+# Nunca subir credenciales
+*.env
+local.properties

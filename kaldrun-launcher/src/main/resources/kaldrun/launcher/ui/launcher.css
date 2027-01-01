@@ -1,0 +1,196 @@
+/*
+ * Forma de los componentes. Los colores (-k-*) se definen en light-theme.css y dark-theme.css.
+ * Radios: 6 en controles, 3 en barras. Texto: 12, 14, 16, 24 y 96.
+ */
+.root {
+    -fx-base: -k-surface;
+    -fx-background: -k-bg;
+    -fx-control-inner-background: -k-surface;
+    -fx-control-inner-background-alt: -k-surface;
+    -fx-accent: -k-accent;
+    -fx-focus-color: -k-accent;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: -k-text;
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-background-color: -k-bg;
+}
+
+/* Texto */
+.label { -fx-text-fill: -k-text; }
+.label.muted { -fx-text-fill: -k-muted; }
+.label.accent { -fx-text-fill: -k-accent; }
+.label.warning { -fx-text-fill: -k-warning; }
+.label.small { -fx-font-size: 12px; }
+.label.strong, .label.brand { -fx-font-family: "Inter SemiBold"; }
+.label.section { -fx-font-family: "Inter SemiBold"; }
+.label.lead { -fx-font-size: 16px; }
+.label.title { -fx-font-family: "Inter Display SemiBold"; -fx-font-size: 24px; }
+.label.display { -fx-font-family: "Inter Display SemiBold"; -fx-font-size: 96px; -fx-padding: -14 0 -10 -4; }
+.mono { -fx-font-family: "JetBrains Mono"; -fx-font-size: 12px; }
+
+/* Iconos y marca */
+.icon { -fx-min-width: 20; -fx-min-height: 20; -fx-max-width: 20; -fx-max-height: 20; }
+.icon-shape { -fx-fill: transparent; -fx-stroke: -k-muted; -fx-stroke-width: 1.5; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.logo-letter { -fx-fill: -k-text; }
+.logo-body { -fx-fill: -k-accent; }
+
+/* Estructura */
+.top-bar { -fx-padding: 10 16 10 18; -fx-alignment: center-left; -fx-background-color: -k-bg; -fx-border-color: transparent transparent -k-border transparent; }
+.navigation { -fx-pref-width: 200; -fx-padding: 12; -fx-background-color: -k-bg-alt; -fx-border-color: transparent -k-border transparent transparent; }
+.navigation.compact { -fx-pref-width: 69; }
+.row { -fx-alignment: center-left; }
+.row > VBox { -fx-alignment: center-left; }
+.page { -fx-padding: 32 40 32 40; }
+.ruled { -fx-border-color: -k-border transparent transparent transparent; -fx-padding: 16 0 16 0; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+
+/* Navegación */
+.tab { -fx-min-width: 44; }
+.navigation .tab {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 12;
+    -fx-text-fill: -k-muted;
+    -fx-padding: 9 40 9 12;
+}
+.navigation .tab:hover { -fx-background-color: -k-hover; }
+.navigation .tab:selected { -fx-background-color: -k-accent-soft; -fx-text-fill: -k-text; -fx-font-family: "Inter SemiBold"; }
+.navigation .tab:selected .icon-shape { -fx-stroke: -k-accent; }
+.navigation .tab:focus-visible { -fx-border-color: -k-accent; }
+
+/* Inicio */
+.stage { -fx-background-color: -k-bg; }
+.modes { -fx-padding: 0 24 16 40; }
+.toggle-button.mode { -fx-background-color: -k-bg-alt; -fx-border-color: -k-border; -fx-padding: 4 12 4 4; -fx-alignment: center-left; }
+.toggle-button.mode:hover { -fx-border-color: -k-control-border; }
+.toggle-button.mode:selected, .toggle-button.mode:focus-visible { -fx-border-color: -k-accent; -fx-border-width: 1; -fx-padding: 4 12 4 4; }
+.home-summary { -fx-padding: 20 40 20 40; -fx-max-width: 440; }
+.facts { -fx-vgap: 10; -fx-alignment: center-left; }
+.dock { -fx-padding: 16 24 16 40; -fx-alignment: center; -fx-min-height: 88; -fx-background-color: -k-bg-alt; -fx-border-color: -k-border transparent transparent transparent; }
+
+/* Botones */
+.button, .toggle-button {
+    -fx-background-color: -k-surface;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-border-color: -k-control-border;
+    -fx-border-radius: 6;
+    -fx-text-fill: -k-text;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.button:hover, .toggle-button:hover { -fx-background-color: -k-hover; }
+.button:focus-visible, .toggle-button:focus-visible { -fx-border-color: -k-accent; -fx-border-width: 2; -fx-padding: 6 13 6 13; }
+.button:disabled, .toggle-button:disabled { -fx-opacity: 0.45; }
+.button.quiet { -fx-background-color: transparent; -fx-border-color: transparent; }
+.button.quiet:hover { -fx-background-color: -k-hover; }
+.button.quiet:focus-visible { -fx-border-color: -k-accent; }
+.button.danger { -fx-text-fill: -k-danger; }
+.button.primary, .dialog-pane .button:default {
+    -fx-background-color: -k-accent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -k-on-accent;
+    -fx-font-family: "Inter SemiBold";
+}
+.button.primary:hover, .dialog-pane .button:default:hover { -fx-background-color: -k-accent-hover; }
+.button.primary:focus-visible { -fx-border-color: -k-text; }
+.button.play { -fx-font-size: 16px; -fx-padding: 15 52 15 52; }
+.button.play:focus-visible { -fx-padding: 14 51 14 51; }
+
+/* Selector segmentado */
+.segmented { -fx-background-color: -k-track; -fx-background-radius: 6; -fx-padding: 2; -fx-spacing: 2; -fx-alignment: center; }
+.segmented .toggle-button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-background-radius: 5; -fx-border-radius: 5; -fx-padding: 5 12 5 12; -fx-text-fill: -k-muted; }
+.top-bar .segmented .toggle-button { -fx-padding: 3 8 3 8; }
+.segmented.dense .toggle-button { -fx-padding: 5 7 5 7; }
+.segmented .toggle-button:hover { -fx-text-fill: -k-text; }
+.segmented .toggle-button:selected { -fx-background-color: -k-thumb; -fx-text-fill: -k-text; }
+.segmented .toggle-button:selected .icon-shape { -fx-stroke: -k-accent; }
+.segmented .toggle-button:focus-visible { -fx-border-color: -k-accent; -fx-border-width: 1; }
+
+/* Versiones y perfiles */
+.button.tile { -fx-alignment: center-left; -fx-padding: 12 14 12 14; -fx-border-color: -k-border; }
+.button.tile:hover { -fx-border-color: -k-control-border; }
+.button.tile.selected { -fx-border-color: -k-accent; -fx-background-color: -k-accent-soft; }
+.button.tile:focus-visible { -fx-border-color: -k-accent; -fx-border-width: 1; }
+.label.tile-title { -fx-font-family: "Inter Display SemiBold"; -fx-font-size: 20px; }
+.toggle-button.list-item { -fx-alignment: center-left; -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 8 12 8 12; }
+.toggle-button.list-item:hover { -fx-background-color: -k-hover; }
+.toggle-button.list-item:selected { -fx-background-color: -k-accent-soft; }
+.toggle-button.list-item:focus-visible { -fx-border-color: -k-accent; -fx-border-width: 1; }
+
+/* Hub y rendimiento */
+.content-row { -fx-border-color: transparent transparent -k-border transparent; -fx-padding: 10 0 10 0; }
+.picture { -fx-background-color: -k-hover; -fx-background-radius: 4; }
+.gallery { -fx-background-color: transparent; }
+.skin-picture { -fx-background-color: -k-hover; -fx-background-radius: 6; -fx-border-color: transparent; -fx-border-radius: 6; -fx-padding: 16; }
+.skin-worn { -fx-background-color: -k-hover; -fx-background-radius: 6; -fx-padding: 16; }
+.skin-picture:hover, .skin-picture:focus-visible { -fx-border-color: -k-accent; }
+.button.link { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 2 6 2 6; }
+.button.link:hover { -fx-background-color: -k-hover; }
+.drawing { -fx-background-color: -k-bg-alt; -fx-border-color: -k-border; -fx-border-radius: 4; }
+.swatch { -fx-border-color: -k-control-border; -fx-border-radius: 4; -fx-background-radius: 4; }
+.palette-color { -fx-min-width: 20; -fx-min-height: 20; -fx-max-width: 20; -fx-max-height: 20; -fx-padding: 0; -fx-background-radius: 3; -fx-border-color: -k-border; -fx-border-radius: 3; }
+.palette-color:hover, .palette-color:focus-visible { -fx-border-color: -k-accent; }
+.cosmetic { -fx-background-color: transparent; -fx-border-color: -k-border; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 8; }
+.cosmetic:hover { -fx-background-color: -k-hover; }
+.cosmetic:selected { -fx-border-color: -k-accent; -fx-background-color: -k-accent-soft; }
+.chip { -fx-background-color: transparent; -fx-border-color: -k-control-border; -fx-border-radius: 14; -fx-background-radius: 14; -fx-padding: 5 12 5 12; -fx-text-fill: -k-text; }
+.chip:hover { -fx-background-color: -k-hover; }
+.chip:selected { -fx-background-color: -k-accent-soft; -fx-border-color: -k-accent; }
+.notice { -fx-background-color: -k-text; -fx-text-fill: -k-bg; -fx-background-radius: 6; -fx-padding: 10 16 10 16; }
+.check-box { -fx-text-fill: -k-text; -fx-label-padding: 0 0 0 8; }
+.check-box > .box { -fx-background-color: -k-surface; -fx-border-color: -k-control-border; -fx-border-radius: 3; -fx-background-radius: 3; -fx-background-insets: 0; -fx-padding: 3; }
+.check-box:hover > .box { -fx-background-color: -k-hover; }
+.check-box:focus-visible > .box { -fx-border-color: -k-accent; }
+.check-box:selected > .box { -fx-background-color: -k-accent; -fx-border-color: -k-accent; }
+.check-box > .box > .mark { -fx-padding: 4; }
+.check-box:selected > .box > .mark { -fx-background-color: -k-on-accent; }
+
+/* Campos */
+.text-field, .combo-box, .text-area {
+    -fx-background-color: -k-surface;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-border-color: -k-control-border;
+    -fx-border-radius: 6;
+    -fx-text-fill: -k-text;
+    -fx-prompt-text-fill: -k-muted;
+}
+.text-field { -fx-padding: 7 10 7 10; }
+.combo-box > .list-cell { -fx-padding: 6 10 6 10; -fx-background-color: transparent; -fx-text-fill: -k-text; }
+.combo-box:hover { -fx-background-color: -k-hover; }
+.combo-box .arrow { -fx-background-color: -k-muted; }
+.text-field:focused, .combo-box:focused, .text-area:focused { -fx-border-color: -k-accent; }
+.text-area .content { -fx-background-color: -k-surface; -fx-background-radius: 6; }
+.slider .track { -fx-background-color: -k-control-border; -fx-background-insets: 0; -fx-background-radius: 3; -fx-pref-height: 3; }
+.slider .thumb { -fx-background-color: -k-accent; -fx-background-insets: 0; -fx-background-radius: 9; -fx-padding: 8; }
+.slider:focused .thumb { -fx-background-color: -k-text, -k-accent; -fx-background-insets: 0, 2; }
+.progress-bar > .track { -fx-background-color: -k-hover; -fx-background-insets: 0; -fx-background-radius: 3; }
+.progress-bar > .bar { -fx-background-color: -k-accent; -fx-background-insets: 0; -fx-background-radius: 3; -fx-padding: 3; }
+
+/* Listas */
+.list-view { -fx-background-color: -k-border, -k-surface; -fx-background-insets: 0, 1; -fx-background-radius: 6, 5; -fx-padding: 1; }
+.list-cell { -fx-background-color: transparent; -fx-text-fill: -k-text; -fx-padding: 5 8 5 14; }
+.list-view .list-cell:filled { -fx-border-color: transparent transparent -k-border transparent; }
+.combo-box-popup .list-cell:filled { -fx-border-color: transparent; }
+.list-cell:filled:hover { -fx-background-color: -k-hover; }
+.list-cell:filled:selected { -fx-background-color: -k-accent-soft; -fx-text-fill: -k-text; }
+
+/* Barras de desplazamiento */
+.scroll-bar { -fx-background-color: transparent; -fx-padding: 2; }
+.scroll-bar .track, .scroll-bar .track-background { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -k-control-border; -fx-background-insets: 0; -fx-background-radius: 3; -fx-opacity: 0.6; }
+.scroll-bar .thumb:hover { -fx-opacity: 1; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-width: 0; -fx-pref-height: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: null; -fx-padding: 0; }
+.scroll-bar:vertical { -fx-pref-width: 10; }
+.scroll-bar:horizontal { -fx-pref-height: 10; }
+
+/* Diálogos y ayudas */
+.dialog-pane { -fx-background-color: -k-bg; -fx-padding: 8; }
+.dialog-pane > .header-panel, .dialog-pane:header .header-panel { -fx-background-color: transparent; }
+.dialog-pane .header-panel .label { -fx-font-family: "Inter SemiBold"; -fx-font-size: 16px; }
+.dialog-pane .content.label { -fx-text-fill: -k-text; }
+.tooltip { -fx-background-color: -k-text; -fx-text-fill: -k-bg; -fx-background-radius: 4; -fx-font-size: 12px; -fx-padding: 5 8 5 8; }

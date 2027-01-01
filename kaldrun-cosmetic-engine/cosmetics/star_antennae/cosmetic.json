@@ -1,0 +1,15 @@
+{
+  "id": "star_antennae",
+  "name": "Antenas estelares",
+  "description": "Diadema con antenas acabadas en estrella.",
+  "author": "ASTRAL",
+  "version": "1.0.0",
+  "category": "decorative",
+  "slot": "head",
+  "anchor": "head",
+  "file": "model.glb",
+  "sha256": "da12921f58c613bf1e67756f8b056eb9277cc7199ae986470376d8b9d040d713",
+  "triangles": 276,
+  "license": "MIT",
+  "published": "2027-01-01"
+}

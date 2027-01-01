@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "kaldrun",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "Cliente PvP para BedWars, SkyWars y Practice.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["kaldrun.fabric.KaldrunClientMod"]
+  },
+  "mixins": ["kaldrun.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "fabric-api": "*"
+  }
+}

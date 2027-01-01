@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "kaldrun-devtools",
+  "version": "1",
+  "name": "ASTRAL Devtools",
+  "description": "Capturas y mediciones de desarrollo. No se distribuye.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["kaldrun.devtools.DevTools"] },
+  "depends": { "fabric-api": "*" }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "constellation_crown",
+  "name": "Corona de constelación",
+  "description": "Corona dorada rematada con estrellas.",
+  "author": "ASTRAL",
+  "version": "1.0.0",
+  "category": "decorative",
+  "slot": "head",
+  "anchor": "head",
+  "file": "model.glb",
+  "sha256": "a373b9cadbc89febfb0f3e6af9b696da846bd8b0a16daefc0d2998dfee1203f2",
+  "triangles": 592,
+  "license": "MIT",
+  "published": "2027-01-01"
+}

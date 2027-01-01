@@ -1,0 +1,14 @@
+{
+  "competitive": {
+    "low": {"renderDistance": 6, "simulationDistance": 5, "entityDistance": 75, "maxFps": 260, "vsync": false, "fancy": false, "clouds": "OFF", "particles": 2, "smoothLighting": false, "entityShadows": false, "biomeBlend": 0},
+    "normal": {"renderDistance": 8, "simulationDistance": 5, "entityDistance": 75, "maxFps": 260, "vsync": false, "fancy": false, "clouds": "OFF", "particles": 2, "smoothLighting": false, "entityShadows": false, "biomeBlend": 0}
+  },
+  "balanced": {
+    "low": {"renderDistance": 8, "simulationDistance": 5, "entityDistance": 100, "maxFps": 260, "vsync": false, "fancy": false, "clouds": "FAST", "particles": 1, "smoothLighting": true, "entityShadows": true, "biomeBlend": 1},
+    "normal": {"renderDistance": 12, "simulationDistance": 8, "entityDistance": 100, "maxFps": 260, "vsync": false, "fancy": false, "clouds": "FAST", "particles": 1, "smoothLighting": true, "entityShadows": true, "biomeBlend": 1}
+  },
+  "quality": {
+    "low": {"renderDistance": 10, "simulationDistance": 6, "entityDistance": 100, "maxFps": 260, "vsync": false, "fancy": true, "clouds": "FANCY", "particles": 0, "smoothLighting": true, "entityShadows": true, "biomeBlend": 2},
+    "normal": {"renderDistance": 16, "simulationDistance": 10, "entityDistance": 100, "maxFps": 260, "vsync": false, "fancy": true, "clouds": "FANCY", "particles": 0, "smoothLighting": true, "entityShadows": true, "biomeBlend": 2}
+  }
+}

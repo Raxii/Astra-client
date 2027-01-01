@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "kaldrun.fabric.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["GuiMixin", "MouseHandlerMixin", "PlayerModelMixin", "PlayerRendererMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

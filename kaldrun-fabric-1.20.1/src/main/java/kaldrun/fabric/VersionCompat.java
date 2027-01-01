@@ -1,0 +1,50 @@
+package kaldrun.fabric;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import kaldrun.common.hud.GameView;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import org.joml.Quaternionf;
+
+/** Lo único que cambia de una versión a otra. Esta es la de Minecraft 1.20.1. */
+final class VersionCompat {
+
+    private VersionCompat() {
+    }
+
+    static ResourceLocation id(String path) {
+        return new ResourceLocation("kaldrun", path);
+    }
+
+    static boolean isDebugVisible(Minecraft minecraft) {
+        return minecraft.options.renderDebug;
+    }
+
+    static GameView.Effect effect(MobEffectInstance instance) {
+        MobEffect effect = instance.getEffect();
+        return new GameView.Effect(effect, effect.getDisplayName().getString(), instance.getAmplifier() + 1,
+                instance.isInfiniteDuration() ? -1 : instance.getDuration(), effect.isBeneficial());
+    }
+
+    static TextureAtlasSprite effectSprite(Minecraft minecraft, Object effect) {
+        return minecraft.getMobEffectTextures().get((MobEffect) effect);
+    }
+
+    static void vertex(VertexConsumer out, PoseStack.Pose pose, float x, float y, float z, int red, int green, int blue,
+                       int overlay, int light, float nx, float ny, float nz) {
+        out.vertex(pose.pose(), x, y, z).color(red, green, blue, 255).uv(0.5f, 0.5f).overlayCoords(overlay).uv2(light)
+                .normal(pose.normal(), nx, ny, nz).endVertex();
+    }
+
+    /** @param y altura de los pies */
+    static void renderEntity(GuiGraphics graphics, int x, int y, int scale, Quaternionf rotation, LivingEntity entity) {
+        InventoryScreen.renderEntityInInventory(graphics, x, y, scale, rotation, null, entity);
+    }
+}
