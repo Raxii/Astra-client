@@ -14,7 +14,7 @@ abstract class InputScreen extends Screen {
         super(Component.literal("ASTRAL"));
     }
 
-    abstract void draw(GuiGraphics graphics, int mouseX, int mouseY);
+    abstract void draw(GuiCanvas canvas, int mouseX, int mouseY);
 
     abstract void clicked(double x, double y, int button);
 
@@ -37,7 +37,7 @@ abstract class InputScreen extends Screen {
         // Por encima de los objetos que dibuja el HUD.
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 300);
-        draw(graphics, mouseX, mouseY);
+        draw(new GuiCanvas(graphics, font), mouseX, mouseY);
         graphics.pose().popPose();
     }
 

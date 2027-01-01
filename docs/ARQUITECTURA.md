@@ -7,7 +7,7 @@
 | `kaldrun-launcher` | Aplicación JavaFX para Windows (Java 21), con Hub, rendimiento y Skin Studio | JavaFX | Hecho |
 | `kaldrun-client-common` | HUD, módulos, menús, cosméticos y emotes sin Minecraft (Java 17) | — | Hecho |
 | `kaldrun-fabric-shared` | Código y recursos Fabric comunes; no es un proyecto Gradle | — | Hecho |
-| `kaldrun-fabric-1.21.11`, `kaldrun-fabric-1.21.1`, `kaldrun-fabric-1.20.1` | Compilan el código compartido contra su versión | common | Hecho |
+| `kaldrun-fabric-26.3`, `kaldrun-fabric-1.21.11`, `kaldrun-fabric-1.21.1`, `kaldrun-fabric-1.20.1` | Compilan el código compartido contra su versión | common | Hecho |
 | `kaldrun-cosmetic-engine` | Modelos y metadatos de los cosméticos | — | Hecho |
 | `installer` | Inno Setup, icono y licencias | launcher | Hecho |
 | `branding` | Imágenes originales y generadores de las de Inicio y del menú del juego | — | Hecho |
@@ -16,7 +16,8 @@
 El HUD, los emotes y el Skin Studio no son módulos aparte: cada uno tiene un solo consumidor y separarlos sólo añadiría
 configuración. `kaldrun-fabric-shared` se añade a la
 estructura pedida para no duplicar clases entre versiones: lo que dependa de una API que cambió va en
-el `src/` de cada versión, y lo que comparten las anteriores a 1.21.2, en `kaldrun-fabric-shared/src/classic`.
+el `src/` de cada versión. Lo que comparten las anteriores a la 26 está en `kaldrun-fabric-shared/src/pre26`, y lo de las anteriores
+a 1.21.2, en `src/classic`.
 
 El launcher y el mod no comparten código. El launcher recibe el JAR del mod como archivo, en
 la carpeta `client`, así que cada uno se actualiza por separado (`launcher_version` y `client_version`).
@@ -80,7 +81,7 @@ instala sólo para el usuario, sin permisos de administrador. Para borrar los da
 
 ## Decisiones
 
-- **Un solo JDK 21 para compilar.** Loom 1.18 y posteriores exigen ejecutar Gradle con Java 25, por
-  eso se usa la 1.17. JavaFX 25 exige Java 23 o superior, por eso se usa la rama 21.
+- **Dos JDK para compilar.** Minecraft 26 y Loom 1.18 o posterior exigen Java 25, que ejecuta Gradle. El launcher se compila y
+  distribuye con el 21. `scripts/build.ps1` descarga los dos en `.tools`, sin instalarlos. JavaFX 25 exige Java 23 o superior, por eso se usa la rama 21.
 - **Identidad en un solo sitio.** El nombre y la carpeta se definen en `gradle.properties`. El
   identificador interno `kaldrun` (paquetes, mod y carpetas del proyecto) es independiente de la marca.

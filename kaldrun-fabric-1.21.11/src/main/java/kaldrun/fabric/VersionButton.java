@@ -1,5 +1,6 @@
 package kaldrun.fabric;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -15,7 +16,7 @@ abstract class VersionButton extends AbstractButton {
 
     abstract void press();
 
-    abstract void draw(GuiGraphics graphics);
+    abstract void draw(GuiCanvas canvas);
 
     @Override
     public void onPress(InputWithModifiers input) {
@@ -24,7 +25,7 @@ abstract class VersionButton extends AbstractButton {
 
     @Override
     protected void renderContents(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        draw(graphics);
+        draw(new GuiCanvas(graphics, Minecraft.getInstance().font));
     }
 
     @Override

@@ -44,15 +44,15 @@ public final class MinecraftHost implements UiHost {
 
     @Override
     public void open(UiScreen screen) {
-        Screen current = Minecraft.getInstance().screen;
+        Screen current = GameAccess.screen(Minecraft.getInstance());
         // De un menú de ASTRAL a otro se conserva desde dónde se entró.
         Screen previous = current instanceof GameScreen kaldrun ? kaldrun.previous() : current;
-        Minecraft.getInstance().setScreen(new GameScreen(screen, mod, previous));
+        GameAccess.setScreen(new GameScreen(screen, mod, previous));
     }
 
     @Override
     public void close() {
-        Minecraft.getInstance().setScreen(null);
+        GameAccess.setScreen(null);
     }
 
     @Override
@@ -160,7 +160,7 @@ public final class MinecraftHost implements UiHost {
         player.yHeadRotO = facing;
         float scale = Math.min(height / PLAYER_HEIGHT, width / 1.9f);
         try {
-            VersionCompat.renderEntity(((GuiCanvas) canvas).graphics, x, y, width, height, Math.round(scale * 0.35f),
+            VersionCompat.renderEntity((GuiCanvas) canvas, x, y, width, height, Math.round(scale * 0.35f),
                     Math.round(scale), new Quaternionf().rotateZ((float) Math.PI).rotateX(-0.12f), player);
         } finally {
             player.yBodyRot = body;

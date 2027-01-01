@@ -17,7 +17,7 @@ abstract class VersionScreen extends Screen {
         super(Component.literal("ASTRAL"));
     }
 
-    abstract void draw(GuiGraphics graphics, int mouseX, int mouseY);
+    abstract void draw(GuiCanvas canvas, int mouseX, int mouseY);
 
     abstract void clicked(double x, double y, int button);
 
@@ -42,7 +42,7 @@ abstract class VersionScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        draw(graphics, mouseX, mouseY);
+        draw(new GuiCanvas(graphics, font), mouseX, mouseY);
     }
 
     @Override

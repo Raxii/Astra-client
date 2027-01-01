@@ -26,7 +26,7 @@ final class LiveGameView implements GameView {
 
     private static final Map<Supply, net.minecraft.world.item.Item> ICONS = Map.of(
             Supply.IRON, Items.IRON_INGOT, Supply.GOLD, Items.GOLD_INGOT, Supply.DIAMOND, Items.DIAMOND,
-            Supply.EMERALD, Items.EMERALD, Supply.BLOCKS, Items.WHITE_WOOL, Supply.ARROWS, Items.ARROW,
+            Supply.EMERALD, Items.EMERALD, Supply.BLOCKS, GameAccess.whiteWool(), Supply.ARROWS, Items.ARROW,
             Supply.GOLDEN_APPLES, Items.GOLDEN_APPLE, Supply.ENDER_PEARLS, Items.ENDER_PEARL, Supply.TNT, Items.TNT);
     private static final List<EquipmentSlot> ARMOR =
             List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);

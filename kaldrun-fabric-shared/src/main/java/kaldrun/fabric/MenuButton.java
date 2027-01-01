@@ -3,9 +3,6 @@ package kaldrun.fabric;
 import kaldrun.common.hud.HudCanvas;
 import kaldrun.common.ui.MenuScreen;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 
@@ -25,7 +22,7 @@ final class MenuButton extends VersionButton {
     static void register(KaldrunClientMod mod) {
         ScreenEvents.AFTER_INIT.register((minecraft, screen, width, height) -> {
             if (screen instanceof TitleScreen || screen instanceof PauseScreen) {
-                Screens.getButtons(screen).add(new MenuButton(mod, width - WIDTH - MARGIN));
+                GameAccess.widgets(screen).add(new MenuButton(mod, width - WIDTH - MARGIN));
             }
         });
     }
@@ -36,8 +33,7 @@ final class MenuButton extends VersionButton {
     }
 
     @Override
-    void draw(GuiGraphics graphics) {
-        GuiCanvas canvas = new GuiCanvas(graphics, Minecraft.getInstance().font);
+    void draw(GuiCanvas canvas) {
         boolean active = isHoveredOrFocused();
         canvas.fill(getX(), getY(), width, height, active ? 0xFFA08CF8 : 0xFF3A3D49);
         canvas.fill(getX() + 1, getY() + 1, width - 2, height - 2, active ? 0xFF28243F : 0xF0101115);

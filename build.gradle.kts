@@ -1,4 +1,5 @@
 plugins {
+    alias(libs.plugins.loom) apply false
     alias(libs.plugins.loom.remap) apply false
 }
 
@@ -33,6 +34,8 @@ configure(subprojects.filter { it.name.startsWith("kaldrun-fabric-") }) {
         val shared = rootProject.file("kaldrun-fabric-shared/src/main")
         // Dibujo, teclado y modelos como eran antes de Minecraft 1.21.2.
         val classic = extra.has("classic")
+        // Hasta 1.21.11 Minecraft está ofuscado y el JAR se traduce a los nombres con los que se ejecuta.
+        val obfuscated = pluginManager.hasPlugin("net.fabricmc.fabric-loom-remap")
 
         extensions.configure<BasePluginExtension> {
             archivesName = "kaldrun-fabric-mc$minecraftVersion"
@@ -41,6 +44,9 @@ configure(subprojects.filter { it.name.startsWith("kaldrun-fabric-") }) {
         val main = sourceSets.named("main") {
             java.srcDir(shared.resolve("java"))
             resources.srcDir(shared.resolve("resources"))
+            if (obfuscated) { // nombres, teclado y dibujo anteriores a Minecraft 26
+                java.srcDir(shared.resolveSibling("pre26/java"))
+            }
             if (classic) {
                 java.srcDir(shared.resolveSibling("classic/java"))
             }
@@ -50,14 +56,17 @@ configure(subprojects.filter { it.name.startsWith("kaldrun-fabric-") }) {
             val source = rootProject.file("kaldrun-fabric-shared/src/devtools")
             java.srcDir(source.resolve("java"))
             resources.srcDir(source.resolve("resources"))
+            if (obfuscated) {
+                java.srcDir(source.resolveSibling("devtools-pre26/java"))
+            }
             compileClasspath += main.get().compileClasspath + main.get().output
         }
         val devtoolsJar = tasks.register<Jar>("devtoolsJar") {
             from(devtools.output)
-            archiveClassifier = "devtools-named"
+            archiveClassifier = if (obfuscated) "devtools-named" else "devtools"
             destinationDirectory = layout.buildDirectory.dir("devtools")
         }
-        tasks.register<net.fabricmc.loom.task.RemapJarTask>("remapDevtoolsJar") {
+        if (obfuscated) tasks.register<net.fabricmc.loom.task.RemapJarTask>("remapDevtoolsJar") {
             inputFile = devtoolsJar.flatMap { it.archiveFile }
             archiveClassifier = "devtools"
             destinationDirectory = layout.buildDirectory.dir("devtools")

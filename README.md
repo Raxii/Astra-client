@@ -46,7 +46,7 @@ Para crear el instalador en `dist\` y probar que instala, actualiza y desinstala
 ```
 
 Si PowerShell bloquea el script: `powershell -ExecutionPolicy Bypass -File scripts\build.ps1`.
-Con un JDK 21 ya configurado en `JAVA_HOME` también sirve `.\gradlew build`.
+También sirve `.\gradlew build` con un JDK 25 en `JAVA_HOME` y un JDK 21 instalado.
 
 ## Versiones de Minecraft
 
@@ -54,7 +54,7 @@ El launcher ofrece las 105 versiones publicadas, de la 1.0 a la más reciente, c
 
 | Etiqueta | Qué incluye |
 |---|---|
-| Con ASTRAL | Fabric y el mod ASTRAL: 1.21.11, 1.21.1 y 1.20.1 |
+| Con ASTRAL | Fabric y el mod ASTRAL: 26.3, 1.21.11, 1.21.1 y 1.20.1 |
 | Fabric | Fabric, para añadir tus propios mods: desde la 1.14 |
 | Sin mods | Minecraft original: anteriores a la 1.14 |
 

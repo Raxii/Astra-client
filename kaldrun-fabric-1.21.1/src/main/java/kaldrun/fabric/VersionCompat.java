@@ -10,7 +10,6 @@ import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Holder;
@@ -54,8 +53,8 @@ final class VersionCompat {
                 .setNormal(pose, nx, ny, nz);
     }
 
-    static KeyMapping key(String name, int code) {
-        return new KeyMapping(name, InputConstants.Type.KEYSYM, code, "key.categories.kaldrun");
+    static KeyMapping key(String name, InputConstants.Key key) {
+        return new KeyMapping(name, key.getType(), key.getValue(), "key.categories.kaldrun");
     }
 
     static String gameVersion() {
@@ -80,8 +79,8 @@ final class VersionCompat {
     }
 
     /** @param feet distancia de los pies al borde inferior del recuadro */
-    static void renderEntity(GuiGraphics graphics, int x, int y, int width, int height, int feet, int scale,
+    static void renderEntity(GuiCanvas canvas, int x, int y, int width, int height, int feet, int scale,
                              Quaternionf rotation, LivingEntity entity) {
-        InventoryScreen.renderEntityInInventory(graphics, x + width / 2, y + height - feet, scale, new Vector3f(), rotation, null, entity);
+        InventoryScreen.renderEntityInInventory(canvas.graphics, x + width / 2, y + height - feet, scale, new Vector3f(), rotation, null, entity);
     }
 }

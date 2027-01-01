@@ -63,7 +63,7 @@ final class GameVideoSettings implements VideoSettings {
     @Override
     public void apply() {
         if (rebuild && Minecraft.getInstance().level != null) {
-            Minecraft.getInstance().levelRenderer.allChanged(); // las hojas ya dibujadas no cambian solas
+            GameAccess.rebuildTerrain(Minecraft.getInstance()); // las hojas ya dibujadas no cambian solas
         }
         rebuild = false;
         options().save();

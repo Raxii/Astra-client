@@ -8,7 +8,6 @@ import kaldrun.common.ui.MenuScreen;
 import kaldrun.fabric.KaldrunClientMod;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -44,30 +43,30 @@ final class Shots implements DevTools.Script {
         // Ratón y teclado por el mismo camino que una pulsación real.
         then(3, () -> {
             for (int i = 0; i < 5; i++) {
-                DevTools.mouse(mc, i < 3 ? GLFW.GLFW_MOUSE_BUTTON_LEFT : GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+                DevAccess.mouse(mc, i < 3);
             }
         }, "input_cps");
         then(5, () -> mod.host.open(new MenuScreen(mod.client, mod.host, MenuScreen.Tab.MODULES)), null);
         then(5, () -> {
-            DevTools.cursor(mc, 577, 155); // interruptor de FPS
-            DevTools.mouse(mc, GLFW.GLFW_MOUSE_BUTTON_LEFT);
+            DevAccess.cursor(mc, 577, 155); // interruptor de FPS
+            DevAccess.mouse(mc, true);
         }, "input_switch_off");
-        then(5, () -> DevTools.mouse(mc, GLFW.GLFW_MOUSE_BUTTON_LEFT), null);
-        then(5, () -> DevTools.key(mc, GLFW.GLFW_KEY_ESCAPE, true), null);
-        then(5, () -> DevTools.key(mc, GLFW.GLFW_KEY_ESCAPE, false), null);
-        then(5, () -> DevTools.key(mc, GLFW.GLFW_KEY_B, true), null);
-        then(5, () -> DevTools.cursor(mc, 640, 197), "input_wheel"); // «Saludar»
-        then(24, () -> DevTools.key(mc, GLFW.GLFW_KEY_B, false), "input_emote");
+        then(5, () -> DevAccess.mouse(mc, true), null);
+        then(5, () -> DevAccess.key(mc, "escape", true), null);
+        then(5, () -> DevAccess.key(mc, "escape", false), null);
+        then(5, () -> DevAccess.key(mc, "b", true), null);
+        then(5, () -> DevAccess.cursor(mc, 640, 197), "input_wheel"); // «Saludar»
+        then(24, () -> DevAccess.key(mc, "b", false), "input_emote");
         then(5, mod.client.emotes::stop, null);
         then(10, () -> mod.host.open(new HudEditorScreen(mod.client, mod.host)), "editor");
         for (MenuScreen.Tab tab : MenuScreen.Tab.values()) {
             then(10, () -> mod.host.open(new MenuScreen(mod.client, mod.host, tab)), "menu_" + tab.name().toLowerCase(java.util.Locale.ROOT));
         }
-        then(10, () -> mc.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true)), "pause");
+        then(10, () -> DevAccess.setScreen(mc, new net.minecraft.client.gui.screens.PauseScreen(true)), "pause");
         then(10, () -> mod.host.open(new EmoteWheelScreen(mod.client.emotes, mod.host)), "wheel");
         then(10, mod.host::close, null);
         then(5, () -> {
-            mc.options.hideGui = true;
+            DevAccess.hideHud(mc);
             mc.player.setXRot(5);
             DevTools.command(mc, "item replace entity @a armor.head with air", "item replace entity @a armor.chest with air",
                     "item replace entity @a armor.legs with air", "item replace entity @a armor.feet with air");

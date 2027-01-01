@@ -85,7 +85,7 @@ public final class EmotePose {
             float time = KaldrunClientMod.get().client.emotes.seconds(System.nanoTime());
             float[] root = emote.root(time);
             pose.translate(0, root[0], 0);
-            pose.mulPose(Axis.YP.rotation(root[1]));
+            GameAccess.rotate(pose, Axis.YP.rotation(root[1]));
         }
     }
 }

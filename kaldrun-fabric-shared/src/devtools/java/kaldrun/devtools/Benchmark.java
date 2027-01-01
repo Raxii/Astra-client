@@ -1,6 +1,5 @@
 package kaldrun.devtools;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
@@ -36,7 +35,7 @@ final class Benchmark implements DevTools.Script {
 
     Benchmark(boolean prepare) {
         this.prepare = prepare;
-        HudRenderCallback.EVENT.register((graphics, ignored) -> {
+        DevAccess.eachFrame(() -> {
             long now = System.nanoTime();
             if (measuring && lastFrame != 0 && count < frames.length) {
                 frames[count++] = now - lastFrame;

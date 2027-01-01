@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.world.level.levelgen.WorldOptions;
-import org.lwjgl.glfw.GLFW;
 
 /**
  * Automatiza el juego para obtener capturas y mediciones. Sólo lo carga la tarea {@code gameCheck}: no forma parte
@@ -48,7 +47,7 @@ public final class DevTools implements ClientModInitializer {
 
     private void tick(Minecraft minecraft, String mode) throws Exception {
         if (!opened) {
-            if (minecraft.getOverlay() != null || minecraft.screen == null) {
+            if (DevAccess.loading(minecraft)) {
                 return;
             }
             if (mode.equals("shots")) {
@@ -68,7 +67,7 @@ public final class DevTools implements ClientModInitializer {
             }
             return;
         }
-        if (minecraft.player == null || minecraft.level == null || ticks == 0 && minecraft.screen != null) {
+        if (minecraft.player == null || minecraft.level == null || ticks == 0 && DevAccess.screen(minecraft) != null) {
             return;
         }
         if (script.tick(minecraft, ticks++)) {
@@ -90,28 +89,5 @@ public final class DevTools implements ClientModInitializer {
                 server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), DevCompat.command(command));
             }
         });
-    }
-
-    static void mouse(Minecraft minecraft, int button) {
-        long window = DevCompat.window(minecraft);
-        var callback = GLFW.glfwSetMouseButtonCallback(window, null);
-        GLFW.glfwSetMouseButtonCallback(window, callback);
-        callback.invoke(window, button, GLFW.GLFW_PRESS, 0);
-        callback.invoke(window, button, GLFW.GLFW_RELEASE, 0);
-    }
-
-    static void cursor(Minecraft minecraft, double x, double y) {
-        long window = DevCompat.window(minecraft);
-        var callback = GLFW.glfwSetCursorPosCallback(window, null);
-        GLFW.glfwSetCursorPosCallback(window, callback);
-        callback.invoke(window, x, y);
-        callback.invoke(window, x, y); // el juego ignora el primer movimiento tras abrir una pantalla
-    }
-
-    static void key(Minecraft minecraft, int key, boolean down) {
-        long window = DevCompat.window(minecraft);
-        var callback = GLFW.glfwSetKeyCallback(window, null);
-        GLFW.glfwSetKeyCallback(window, callback);
-        callback.invoke(window, key, GLFW.glfwGetKeyScancode(key), down ? GLFW.GLFW_PRESS : GLFW.GLFW_RELEASE, 0);
     }
 }

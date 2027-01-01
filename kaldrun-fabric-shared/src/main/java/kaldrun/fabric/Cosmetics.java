@@ -7,7 +7,6 @@ import kaldrun.common.cosmetic.Cosmetic;
 import kaldrun.common.cosmetic.CosmeticModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,7 +23,7 @@ final class Cosmetics {
         switch (cosmetic.id()) {
             case "orbital_halo" -> {
                 pose.translate(0, Math.sin(age * 0.08) * 0.015, 0);
-                pose.mulPose(Axis.YP.rotationDegrees(age * DEGREES_PER_TICK));
+                GameAccess.rotate(pose, Axis.YP.rotationDegrees(age * DEGREES_PER_TICK));
             }
             case "ringed_companion" -> pose.translate(0, Math.sin(age * 0.07) * 0.06, 0);
             default -> { }
@@ -33,7 +32,7 @@ final class Cosmetics {
 
     static void draw(CosmeticModel model, PoseStack.Pose pose, VertexConsumer out, int light) {
         for (CosmeticModel.Part part : model.parts()) {
-            int brightness = part.glows() ? LightTexture.FULL_BRIGHT : light;
+            int brightness = part.glows() ? GameAccess.FULL_BRIGHT : light;
             float[] v = part.vertices();
             for (int i = 0; i < v.length; i += 18) {
                 for (int corner = 0; corner < 4; corner++) { // Minecraft dibuja cuadriláteros: se repite el último vértice

@@ -4,6 +4,16 @@ El launcher y el cliente Fabric tienen versiones independientes.
 
 ## Sin publicar
 
+### Launcher 0.7.0
+- Minecraft 26.3 se instala con ASTRAL.
+
+### Cliente 0.5.0
+- Minecraft 26.3: HUD, menú, editor, cosméticos y emotes, igual que en 1.21.11.
+- Lo que sólo vale hasta 1.21.11 pasa a `kaldrun-fabric-shared/src/pre26`.
+- Para compilar se usan dos JDK, 25 y 21, que `scripts/build.ps1` descarga en `.tools`, y Loom 1.19.7.
+
+## 0.6.0, 1 de enero de 2027
+
 ### Launcher 0.6.0
 - Jugar sin Internet, para un solo jugador, con la cuenta Premium recordada y versiones ya descargadas.
 - Guía para llevar el cliente a otras versiones de Minecraft, en `CONTRIBUTING.md`.

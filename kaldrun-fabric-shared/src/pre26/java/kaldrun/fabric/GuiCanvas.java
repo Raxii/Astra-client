@@ -6,7 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.item.ItemStack;
 
-/** Dibuja en la interfaz de Minecraft. */
+/** Dibuja en la interfaz de Minecraft, hasta 1.21.11. */
 final class GuiCanvas extends VersionCanvas {
 
     private static final Style REGULAR = font("inter");
@@ -62,5 +62,13 @@ final class GuiCanvas extends VersionCanvas {
     @Override
     public void unclip() {
         graphics.disableScissor();
+    }
+
+    int width() {
+        return graphics.guiWidth();
+    }
+
+    int height() {
+        return graphics.guiHeight();
     }
 }

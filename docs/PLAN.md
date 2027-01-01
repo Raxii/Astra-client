@@ -5,7 +5,7 @@
 | 1. Fundación | Entorno, arquitectura, Gradle, Fabric, documentación, identidad provisional | Hecha |
 | 2. Identidad y launcher | Sistema de diseño, temas, interfaz, perfiles, instalación y ejecución | Hecha |
 | 3. Autenticación y versiones | Gestión de versiones e inicio de sesión | Hecha; inicio de sesión probado con una cuenta real |
-| 4. Cliente PvP | HUD, CPS, Keystrokes, FPS, ping, Armor HUD, Crosshair Editor | Hecha en 1.21.11, 1.21.1 y 1.20.1 |
+| 4. Cliente PvP | HUD, CPS, Keystrokes, FPS, ping, Armor HUD, Crosshair Editor | Hecha en 26.3, 1.21.11, 1.21.1 y 1.20.1 |
 | Rendimiento y Hub | Mods de optimización, hardware, panel, Modrinth, perfiles | Hecha; mediciones parciales |
 | 5. Skin Studio | Editor, vista 3D, importar y exportar, biblioteca | Hecha |
 | 6. Emotes | Motor, menú radial, controles | Hecha; sólo los ve el propio jugador |
@@ -34,20 +34,15 @@ según [bStats](https://bstats.org/) el 1 de enero de 2027: 26.3 (68.738), 1.21.
 26.4.1 (14.928), 26.1.2 (8.748), 1.21.4 (5.979), 1.8.8 (4.476), 1.21.1 (4.289) y 1.20.1 (4.059). Mide
 servidores, no jugadores.
 
-El responsable del proyecto quiere ASTRAL en todas las versiones que se pueda. Hay dos cosas distintas:
+El responsable del proyecto quiere ASTRAL sólo en las versiones que más se usan. Hay dos cosas distintas:
 
 - **Optimización** (Sodium y los demás mods): ya la instala el launcher donde sus autores la publican. Sodium existe para todas las
   versiones consultadas entre 1.16.5 y 26.4.1; para 1.15.2, 1.14.4 y las que no tienen Fabric, no.
-- **HUD, menú, cosméticos y emotes**: hechos en 1.21.11, 1.21.1 y 1.20.1. Se añaden versión a versión
-  ([cómo](../CONTRIBUTING.md#añadir-una-versión-de-minecraft)).
+- **HUD, menú, cosméticos y emotes**: hechos en 26.3, 1.21.11, 1.21.1 y 1.20.1. No hay más versiones previstas. Si el uso cambia, se
+  añaden de una en una ([cómo](../CONTRIBUTING.md#añadir-una-versión-de-minecraft)).
 
-Orden propuesto para lo segundo:
-
-1. **Rama 26** (26.3, 26.2, 26.4.1 y 26.1.2): las más usadas. Requiere Java 25 y una versión más nueva de Loom.
-2. **1.21.4, 1.21.8 y 1.21.10**: entre las dos ramas ya hechas, así que se aprovecha casi todo.
-3. **1.16.5 a 1.20.6**: cada una cambia algo del dibujo. Conviene hacer sólo las que alguien use.
-4. **1.8.9 y 1.12.2**: la primera es la clásica del PvP. Fabric no las admite oficialmente: necesitan otro cargador, otros mods de
-   optimización y una parte propia del código. Son las más costosas.
+1.8.9 y 1.12.2 quedan fuera: Fabric no las admite oficialmente y necesitarían otro cargador, otros mods de optimización y una parte propia
+del código.
 
 ## Pruebas con versiones reales
 
@@ -55,15 +50,15 @@ El 1 de enero de 2027, en Windows 11, con `gameCheck` (sin cuenta: el juego lleg
 
 | Versión | Llega al menú | ASTRAL cargado | Con todos los mods de rendimiento |
 |---|---|---|---|
+| 26.3 | Sí | Sí | Sí, también con Iris y un shader, que deja fuera Sodium Extra; ModernFix aún no tiene versión para ella |
 | 1.21.11 | Sí | Sí | Sí, también con Iris y un shader; ModernFix aún no tiene versión para ella |
 | 1.21.1 | Sí | Sí | Sí, también con Iris y un shader |
 | 1.20.1 | Sí | Sí | Sí, también con Iris y un shader |
-| 26.3 | Sí | No aplica | Sí; ModernFix aún no tiene versión para ella |
 | 1.16.5, 1.12.2 y 1.8.9 | Sí | No aplica | No probado |
 
 - De las 105 versiones se obtuvieron los metadatos y una orden de inicio completa. **Las otras 98 no se han abierto.**
-- El HUD, los menús, los cosméticos y los emotes se revisaron con capturas en un mundo local de 1.21.11, 1.21.1 y 1.20.1,
-  y la respuesta al ratón y al teclado, en 1.21.11 y 1.20.1.
+- El HUD, los menús, los cosméticos, los emotes y la respuesta al ratón y al teclado se revisaron con capturas
+  en un mundo local de 26.3, 1.21.11, 1.21.1 y 1.20.1.
 - El Hub se probó con el Modrinth real: búsqueda, instalación, dependencias, incompatibilidades, cancelación,
   actualización, vuelta atrás, uso sin conexión y separación de perfiles.
 - El responsable del proyecto entró con su cuenta Premium y abrió el juego con **Jugar** (1.21.1) y se conectó a Hypixel.

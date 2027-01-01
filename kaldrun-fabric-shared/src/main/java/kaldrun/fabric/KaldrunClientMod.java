@@ -1,20 +1,17 @@
 package kaldrun.fabric;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import kaldrun.common.KaldrunClient;
 import kaldrun.common.ui.EmoteWheelScreen;
 import kaldrun.common.ui.MenuScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,9 +27,9 @@ public final class KaldrunClientMod implements ClientModInitializer {
 
     public final KaldrunClient client;
     public final MinecraftHost host;
-    final KeyMapping emoteKey = key("emotes", GLFW.GLFW_KEY_B);
-    private final KeyMapping menuKey = key("menu", GLFW.GLFW_KEY_RIGHT_SHIFT);
-    private final KeyMapping timerKey = key("timer", GLFW.GLFW_KEY_J);
+    final KeyMapping emoteKey = key("emotes", "b");
+    private final KeyMapping menuKey = key("menu", "right.shift");
+    private final KeyMapping timerKey = key("timer", "j");
     private boolean sprintToggled;
     private CameraType cameraBeforeEmote;
     private boolean inWorld;
@@ -51,15 +48,15 @@ public final class KaldrunClientMod implements ClientModInitializer {
         return instance;
     }
 
-    private static KeyMapping key(String id, int code) {
-        return KeyBindingHelper.registerKeyBinding(VersionCompat.key("key.kaldrun." + id, code));
+    private static KeyMapping key(String id, String key) {
+        return GameAccess.register(
+                VersionCompat.key("key.kaldrun." + id, InputConstants.getKey("key.keyboard." + key)));
     }
 
     @Override
     public void onInitializeClient() {
         instance = this;
-        // El segundo parámetro cambia de tipo entre versiones y no hace falta.
-        HudRenderCallback.EVENT.register((graphics, ignored) -> renderHud(graphics));
+        GameAccess.registerHud(this::renderHud);
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
         ClientLifecycleEvents.CLIENT_STOPPING.register(minecraft -> endSession());
         CosmeticLayer.register(this);
@@ -75,16 +72,15 @@ public final class KaldrunClientMod implements ClientModInitializer {
         }
     }
 
-    private void renderHud(GuiGraphics graphics) {
+    private void renderHud(GuiCanvas canvas) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.level == null) {
             return;
         }
-        boolean editing = minecraft.screen instanceof GameScreen screen && screen.hidesHud();
-        boolean visible = !minecraft.options.hideGui && !VersionCompat.isDebugVisible(minecraft) && !editing;
-        GuiCanvas canvas = new GuiCanvas(graphics, minecraft.font);
-        int width = graphics.guiWidth();
-        int height = graphics.guiHeight();
+        boolean editing = GameAccess.screen(minecraft) instanceof GameScreen screen && screen.hidesHud();
+        boolean visible = !GameAccess.isHudHidden(minecraft) && !VersionCompat.isDebugVisible(minecraft) && !editing;
+        int width = canvas.width();
+        int height = canvas.height();
         client.render(canvas, host.game(), host, width, height, visible);
         if (visible && replacesCrosshair() && minecraft.options.getCameraType().isFirstPerson()) {
             client.crosshair.render(canvas, width / 2, height / 2, minecraft.player.getAttackStrengthScale(0));
@@ -98,14 +94,18 @@ public final class KaldrunClientMod implements ClientModInitializer {
                 && !VersionCompat.isDebugVisible(minecraft);
     }
 
-    /** Sólo escucha: no cambia ni repite la pulsación. */
+    /**
+     * Sólo escucha: no cambia ni repite la pulsación.
+     *
+     * @param button 0, izquierdo; 1, derecho
+     */
     public void countClick(int button) {
-        if (Minecraft.getInstance().screen != null) {
+        if (GameAccess.screen(Minecraft.getInstance()) != null) {
             return;
         }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+        if (button == 0) {
             client.leftClicks.click(System.nanoTime());
-        } else if (button == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
+        } else if (button == 1) {
             client.rightClicks.click(System.nanoTime());
         }
     }
@@ -135,7 +135,7 @@ public final class KaldrunClientMod implements ClientModInitializer {
         while (timerKey.consumeClick()) {
             client.timer.toggle(System.nanoTime());
         }
-        if (minecraft.screen == null && emoteKey.isDown()) {
+        if (GameAccess.screen(minecraft) == null && emoteKey.isDown()) {
             host.open(new EmoteWheelScreen(client.emotes, host));
         }
         tickEmote(minecraft, player);

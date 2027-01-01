@@ -29,8 +29,8 @@ dependencies {
     testRuntimeOnly(libs.junit.launcher)
 }
 
-tasks.withType<JavaCompile>().configureEach {
-    options.release = 21
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
 }
 
 tasks.processResources {
@@ -64,10 +64,12 @@ application {
 }
 
 // Los JAR del cliente se entregan junto al launcher, que no depende de su código.
-val clientProjects = listOf(":kaldrun-fabric-1.21.11", ":kaldrun-fabric-1.21.1", ":kaldrun-fabric-1.20.1")
+val clientProjects = listOf(":kaldrun-fabric-26.3", ":kaldrun-fabric-1.21.11", ":kaldrun-fabric-1.21.1", ":kaldrun-fabric-1.20.1")
 clientProjects.forEach { evaluationDependsOn(it) }
+fun clientTask(path: String, remapped: String, plain: String) =
+    "$path:" + if (project(path).pluginManager.hasPlugin("net.fabricmc.fabric-loom-remap")) remapped else plain
 val clientJars = tasks.register<Sync>("clientJars") {
-    clientProjects.forEach { from(project(it).tasks.named("remapJar")) }
+    clientProjects.forEach { from(project(it).tasks.named(clientTask(it, "remapJar", "jar").substringAfterLast(":"))) }
     into(layout.buildDirectory.dir("client"))
 }
 
@@ -139,7 +141,7 @@ tasks.register<JavaExec>("gameCheck") {
     group = "verification"
     description = "Instala e inicia versiones reales de Minecraft en build/game-check"
     dependsOn(clientJars)
-    clientProjects.forEach { dependsOn("$it:remapDevtoolsJar") }
+    clientProjects.forEach { dependsOn(clientTask(it, "remapDevtoolsJar", "devtoolsJar")) }
     systemProperty("kaldrun.devtools.root", rootDir.absolutePath)
     systemProperty("kaldrun.shots", layout.buildDirectory.dir("game-shots").get().asFile.absolutePath)
     classpath = sourceSets.test.get().runtimeClasspath

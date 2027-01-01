@@ -8,7 +8,6 @@ import net.minecraft.SharedConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.resources.Identifier;
@@ -50,8 +49,8 @@ final class VersionCompat {
                 .setNormal(pose, nx, ny, nz);
     }
 
-    static KeyMapping key(String name, int code) {
-        return new KeyMapping(name, InputConstants.Type.KEYSYM, code, KEYS);
+    static KeyMapping key(String name, InputConstants.Key key) {
+        return new KeyMapping(name, key.getType(), key.getValue(), KEYS);
     }
 
     static String gameVersion() {
@@ -81,18 +80,18 @@ final class VersionCompat {
      *
      * @param feet distancia de los pies al borde inferior del recuadro
      */
-    static void renderEntity(GuiGraphics graphics, int x, int y, int width, int height, int feet, int scale,
+    static void renderEntity(GuiCanvas canvas, int x, int y, int width, int height, int feet, int scale,
                              Quaternionf rotation, LivingEntity entity) {
         EntityRenderState state = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity)
                 .createRenderState(entity, 1);
         state.lightCoords = LightTexture.FULL_BRIGHT;
         state.shadowPieces.clear();
         state.outlineColor = EntityRenderState.NO_OUTLINE;
-        Vector2f from = graphics.pose().transformPosition(x, y, new Vector2f());
-        Vector2f to = graphics.pose().transformPosition(x + width, y + height, new Vector2f());
+        Vector2f from = canvas.graphics.pose().transformPosition(x, y, new Vector2f());
+        Vector2f to = canvas.graphics.pose().transformPosition(x + width, y + height, new Vector2f());
         // El origen es el centro del recuadro.
         Vector3f position = new Vector3f(0, (height / 2f - feet) / scale, 0);
-        graphics.submitEntityRenderState(state, scale * graphics.pose().m00(), position, rotation, null,
+        canvas.graphics.submitEntityRenderState(state, scale * canvas.graphics.pose().m00(), position, rotation, null,
                 Math.round(from.x), Math.round(from.y), Math.round(to.x), Math.round(to.y));
     }
 }

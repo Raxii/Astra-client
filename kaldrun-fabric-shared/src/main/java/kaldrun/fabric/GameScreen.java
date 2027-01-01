@@ -4,7 +4,6 @@ import kaldrun.common.ui.EmoteWheelScreen;
 import kaldrun.common.ui.HudEditorScreen;
 import kaldrun.common.ui.UiScreen;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.util.function.Predicate;
@@ -29,7 +28,7 @@ final class GameScreen extends VersionScreen {
 
     @Override
     public void onClose() {
-        minecraft.setScreen(previous);
+        GameAccess.setScreen(previous);
     }
 
     /** El editor ya dibuja los elementos en su sitio. */
@@ -43,11 +42,11 @@ final class GameScreen extends VersionScreen {
     }
 
     @Override
-    void draw(GuiGraphics graphics, int mouseX, int mouseY) {
+    void draw(GuiCanvas canvas, int mouseX, int mouseY) {
         if (minecraft.level == null) {
-            graphics.fill(0, 0, width, height, 0xFF0B0C10); // en el menú principal no hay mundo detrás
+            canvas.fill(0, 0, width, height, 0xFF0B0C10); // en el menú principal no hay mundo detrás
         }
-        ui.render(new GuiCanvas(graphics, font), mouseX, mouseY);
+        ui.render(canvas, mouseX, mouseY);
     }
 
     @Override
