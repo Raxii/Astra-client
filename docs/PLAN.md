@@ -34,7 +34,7 @@ según [bStats](https://bstats.org/) el 1 de enero de 2027: 26.3 (68.738), 1.21.
 26.4.1 (14.928), 26.1.2 (8.748), 1.21.4 (5.979), 1.8.8 (4.476), 1.21.1 (4.289) y 1.20.1 (4.059). Mide
 servidores, no jugadores.
 
-Orden propuesto, con el HUD ya funcionando en 1.21.1 y 1.20.1:
+Orden propuesto, con el HUD ya funcionando en 1.21.1 y 1.20.1 ([cómo se añade una](../CONTRIBUTING.md#añadir-una-versión-de-minecraft)):
 
 1. **1.21.11**: la más usada de la rama 1.21.
 2. **26.3**: la más usada. Requiere Java 25.
@@ -53,11 +53,11 @@ El 1 de enero de 2027, en Windows 11, con `gameCheck` (sin cuenta: el juego lleg
 | 1.16.5, 1.12.2 y 1.8.9 | Sí | No aplica | No probado |
 
 - De las 105 versiones se obtuvieron los metadatos y una orden de inicio completa. **Las otras 98 no se han abierto.**
-- El HUD, los menús, los cosméticos y los emotes se revisaron con capturas en un mundo local de 1.21.1 y 1.20.1. No se
-  han probado en servidores.
+- El HUD, los menús, los cosméticos y los emotes se revisaron con capturas en un mundo local de 1.21.1 y 1.20.1.
 - El Hub se probó con el Modrinth real: búsqueda, instalación, dependencias, incompatibilidades, cancelación,
   actualización, vuelta atrás, uso sin conexión y separación de perfiles.
-- Sin probar: jugar desde el botón Jugar de principio a fin, que no está disponible.
+- El responsable del proyecto entró con su cuenta Premium y abrió el juego con **Jugar** y se conectó a Hypixel.
+  Sin probar: una partida sin Internet con el juego real, y el HUD a fondo en servidores.
 
 ## Monetización
 

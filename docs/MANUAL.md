@@ -2,7 +2,7 @@
 
 ## Instalar
 
-1. Abre `ASTRAL-0.5.0-instalador.exe`. No pide permisos de administrador y no necesitas tener Java.
+1. Abre `ASTRAL-0.6.0-instalador.exe`. No pide permisos de administrador y no necesitas tener Java.
 2. Windows puede avisar de que el editor es desconocido, porque el programa aún no lleva firma digital. Comprueba que
    lo descargaste de la página del proyecto antes de continuar.
 3. Para actualizar, abre el instalador nuevo encima. Conserva tus perfiles, mundos y ajustes.
@@ -57,7 +57,7 @@ Los cosméticos y los emotes sólo los ves tú: los demás jugadores todavía no
 |---|---|
 | **Jugar** y **Reparar** están desactivados | Conecta tu cuenta en **Inicio** ([detalles](AUTENTICACION.md)) |
 | Falla tras añadir un mod | Quítalo en **Hub**, **Biblioteca**, o vuelve al punto anterior |
-| No hay Internet | Los perfiles, las skins y los cosméticos funcionan igual; el Hub no |
+| No hay Internet | Si ya conectaste tu cuenta, **Jugar** abre las versiones descargadas para un solo jugador. Los perfiles, tus diseños de skin y los cosméticos funcionan igual; el Hub, no |
 
 ## Desinstalar
 

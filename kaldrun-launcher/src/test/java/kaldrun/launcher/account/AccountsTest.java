@@ -137,6 +137,34 @@ class AccountsTest {
     }
 
     @Test
+    void withoutNetworkOnlyAVerifiedAccountCanPlay() throws Exception {
+        assertThrows(AuthException.class, accounts::sessionToPlay, "sin cuenta no se juega");
+        accounts.signIn((page, answer) -> URI.create(answer + "?code=x"));
+        assertFalse(accounts.sessionToPlay().isOffline());
+
+        Accounts reopened = open();
+        server.answer("/token", 400, "{\"error\":\"invalid_grant\"}");
+        Accounts rejected = open();
+        assertThrows(AuthException.class, rejected::sessionToPlay, "un rechazo no es falta de red");
+        assertThrows(AuthException.class, rejected::sessionToPlay);
+
+        server.close();
+        Session offline = reopened.sessionToPlay();
+        assertTrue(offline.isOffline());
+        assertEquals(Session.offline("id1", "Ana"), offline);
+        assertThrows(IOException.class, reopened::session, "para descargar sí hace falta red");
+    }
+
+    @Test
+    void anAccountWithoutTheGameCannotPlayOffline() {
+        server.answer("/mc/entitlements/mcstore", 200, "{\"items\":[]}");
+        assertThrows(AuthException.class, () -> accounts.signIn((page, answer) -> URI.create(answer + "?code=x")));
+        server.close();
+        assertThrows(AuthException.class, accounts::sessionToPlay);
+        assertThrows(AuthException.class, () -> open().sessionToPlay());
+    }
+
+    @Test
     void aFileFromAnotherComputerIsIgnored() throws Exception {
         Files.writeString(folder.resolve("account.dat"), "no es de este Windows");
         assertTrue(open().playerName().isEmpty());

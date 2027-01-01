@@ -2,6 +2,12 @@
 
 El launcher y el cliente Fabric tienen versiones independientes.
 
+## Sin publicar
+
+### Launcher 0.6.0
+- Jugar sin Internet, para un solo jugador, con la cuenta Premium recordada y versiones ya descargadas.
+- Guía para llevar el cliente a otras versiones de Minecraft, en `CONTRIBUTING.md`.
+
 ## 0.5.0, 1 de enero de 2027
 
 Primera versión publicada.

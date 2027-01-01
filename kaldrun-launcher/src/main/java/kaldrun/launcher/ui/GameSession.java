@@ -50,27 +50,30 @@ final class GameSession {
     }
 
     /** Sin una cuenta con licencia comprobada no se descarga ni se inicia Minecraft. */
-    private Session requireSession() throws IOException, AuthException {
+    private Session requireSession(boolean offline) throws IOException, AuthException {
         Platform.runLater(() -> {
             progress.set(-1);
             status.set("Comprobando tu cuenta…");
         });
-        return window.services.accounts.session();
+        return offline ? window.services.accounts.sessionToPlay() : window.services.accounts.session();
     }
 
     void play(Profile profile) {
         start("No se pudo iniciar Minecraft", () -> {
             Services s = window.services;
-            Session session = requireSession();
+            Session session = requireSession(true);
             GameVersion version = version(profile);
             var installed = s.installer.installed(version);
+            if (session.isOffline() && installed.isEmpty()) {
+                throw new IOException("Sin Internet sólo se puede jugar a versiones ya descargadas, y Minecraft " + version + " no lo está.");
+            }
             InstalledGame game = installed.isPresent() ? installed.get() : s.installer.install(version, false, this::report);
             game = game.withMods(prepare(profile, version));
             Process started = s.launcher.start(game, profile, session);
             Platform.runLater(() -> {
                 cancellable.set(false);
                 progress.set(-1);
-                status.set("Abriendo Minecraft " + version + "…");
+                status.set("Abriendo Minecraft " + version + (session.isOffline() ? " sin conexión: sólo un jugador…" : "…"));
             });
             if (waitForWindow(started)) {
                 Platform.runLater(() -> gameOpened(version));
@@ -99,7 +102,7 @@ final class GameSession {
 
     void repair(Profile profile) {
         start("No se pudo reparar la instalación", () -> {
-            requireSession(); // descargar el juego exige una licencia verificada
+            requireSession(false); // descargar el juego exige una licencia verificada
             window.services.installer.install(version(profile), true, this::report);
             window.services.performance.prepare(profile, version(profile), true, this::report);
         });

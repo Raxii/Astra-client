@@ -3,6 +3,7 @@ package kaldrun.launcher.account;
 import kaldrun.launcher.game.Session;
 
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.net.http.HttpClient;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -65,6 +66,25 @@ public final class Accounts {
             throw e;
         }
         return login.session();
+    }
+
+    /**
+     * Como {@link #session()}, pero si no hay red deja jugar sin conexión a la cuenta recordada, que sólo existe si antes se
+     * comprobó su licencia. Un rechazo de Microsoft o de Minecraft no es un fallo de red: entonces no se juega.
+     */
+    public Session sessionToPlay() throws IOException, AuthException {
+        try {
+            return session();
+        } catch (InterruptedIOException e) {
+            throw e; // cancelado
+        } catch (IOException e) {
+            AccountStore.Saved account = saved;
+            if (account == null) {
+                throw e;
+            }
+            LOG.info("Se juega sin conexión: " + e.getMessage());
+            return Session.offline(account.playerId(), account.playerName());
+        }
     }
 
     /** Entra con una ventana del launcher. Debe llamarse fuera del hilo de interfaz. */

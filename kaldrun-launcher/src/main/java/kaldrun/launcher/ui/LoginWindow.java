@@ -64,7 +64,7 @@ final class LoginWindow {
         stage.outputScaleXProperty().addListener((o, before, now) -> Platform.runLater(browser::fit));
     }
 
-    /** Abre {@code page} y espera a que lleve a {@code answerPage}, que no llega a cargarse. Fuera del hilo de interfaz. */
+    /** Abre {@code page} y espera a que lleve a {@code answerPage}, que no llega a mostrarse aunque Edge ya la haya pedido. Fuera del hilo de interfaz. */
     static URI open(Window owner, boolean dark, Path folder, URI page, URI answerPage) throws IOException {
         CompletableFuture<LoginWindow> opened = new CompletableFuture<>();
         Platform.runLater(() -> {

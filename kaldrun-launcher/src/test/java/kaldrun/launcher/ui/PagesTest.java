@@ -273,6 +273,7 @@ class PagesTest {
     void loginWindowReturnsTheFinalAddress() throws Exception {
         try (LocalServer server = new LocalServer()) {
             server.answer("/entrar", 200, "<!doctype html><script>location.href = '/fin?code=abc'</script>");
+            server.answer("/fin", 200, "<!doctype html><script>fetch('/mostrada')</script>");
             URI answer = CompletableFuture.supplyAsync(() -> {
                 try {
                     return LoginWindow.open(null, false, services.paths.root().resolve("webview2"),
@@ -285,7 +286,8 @@ class PagesTest {
             }).get(40, TimeUnit.SECONDS);
             assumeTrue(answer != null, "este equipo no tiene WebView2");
             assertEquals(server.url("/fin?code=abc"), answer.toString());
-            assertTrue(server.requests.stream().noneMatch(r -> r.path().equals("/fin")), "la dirección final no se carga");
+            Thread.sleep(300); // Edge puede haberla pedido antes de detenerla, pero no debe llegar a ejecutarse
+            assertTrue(server.requests.stream().noneMatch(r -> r.path().equals("/mostrada")), "la página final no se muestra");
         }
     }
 

@@ -6,7 +6,7 @@
   tokens en los registros.
 - Para recordar la cuenta se guarda un token de renovación cifrado por Windows para el usuario actual. **Cerrar sesión** lo borra.
 - El identificador de la aplicación es el del launcher oficial, que no pertenece a ASTRAL.
-- Sin una licencia comprobada no se puede jugar. No hay cuentas ni identificadores inventados.
+- Sin una licencia comprobada no se puede jugar. Sin Internet se admite la cuenta recordada, cuya licencia ya se comprobó en ese equipo. No hay cuentas ni identificadores inventados.
 
 Detalles en [AUTENTICACION.md](AUTENTICACION.md).
 
