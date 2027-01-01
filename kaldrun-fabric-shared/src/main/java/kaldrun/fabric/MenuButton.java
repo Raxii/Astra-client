@@ -6,11 +6,11 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 
-/** Acceso al menú de ASTRAL desde el menú principal y el de pausa. */
+/** Acceso al menú de AZKERON desde el menú principal y el de pausa. */
 final class MenuButton extends VersionButton {
 
     private static final int MARGIN = 6;
-    private static final int WIDTH = 76;
+    private static final int WIDTH = 84;
 
     private final KaldrunClientMod mod;
 
@@ -38,6 +38,6 @@ final class MenuButton extends VersionButton {
         canvas.fill(getX(), getY(), width, height, active ? 0xFFA08CF8 : 0xFF3A3D49);
         canvas.fill(getX() + 1, getY() + 1, width - 2, height - 2, active ? 0xFF28243F : 0xF0101115);
         canvas.icon(HudCanvas.Icon.LOGO, getX() + 6, getY() + 4, 12, 0xFFFFFFFF);
-        canvas.label("ASTRAL", getX() + 24, getY() + 7, 0xFFF5F5F7, true);
+        canvas.label("AZKERON", getX() + 24, getY() + 7, 0xFFF5F5F7, true);
     }
 }

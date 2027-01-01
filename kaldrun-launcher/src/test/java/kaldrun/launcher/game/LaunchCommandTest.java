@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LaunchCommandTest {
 
-    private static final AppPaths PATHS = AppPaths.forCurrentUser("ASTRAL");
+    private static final AppPaths PATHS = AppPaths.forCurrentUser("AZKERON");
     private static final Profile PROFILE = new Profile("p1", "P", "1.21.1", 2048);
     private static final Session SESSION = new Session("uuid1", "Jugador$1", "secreto");
 

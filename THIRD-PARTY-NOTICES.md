@@ -24,7 +24,7 @@ Las versiones exactas están en [gradle/libs.versions.toml](gradle/libs.versions
 | Minecraft | EULA de Minecraft | Compilar el mod | **No.** Nunca se incluye en el repositorio ni en las descargas |
 
 El instalador incluye los textos completos: los de Java en `runtime/legal`, y los demás en `app/licencias`. Inno
-Setup pide una licencia comercial si el uso es comercial; ASTRAL es gratuito, pero conviene revisarlo si eso cambia.
+Setup pide una licencia comercial si el uso es comercial; AZKERON es gratuito, pero conviene revisarlo si eso cambia.
 
 ## MSMC
 
@@ -57,7 +57,7 @@ SOFTWARE.
 ## Contenido del Hub y mods de rendimiento
 
 Sodium, Lithium, FerriteCore, ImmediatelyFast, Entity Culling, More Culling, ModernFix, Dynamic FPS, BadOptimizations,
-Krypton, Sodium Extra, Iris y cualquier otro mod, textura o shader **no se distribuyen con ASTRAL**. El launcher los
+Krypton, Sodium Extra, Iris y cualquier otro mod, textura o shader **no se distribuyen con AZKERON**. El launcher los
 descarga de Modrinth al equipo de cada jugador, sin modificarlos, y muestra su autor, su licencia y el enlace al
 proyecto original. Cada uno conserva su propia licencia.
 

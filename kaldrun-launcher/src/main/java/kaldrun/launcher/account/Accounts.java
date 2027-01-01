@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 import java.util.logging.Logger;
 
 /**
- * La cuenta conectada: una sola, recordada entre una vez y otra hasta cerrar la sesión. Al abrir ASTRAL no se conecta a nada; la
+ * La cuenta conectada: una sola, recordada entre una vez y otra hasta cerrar la sesión. Al abrir AZKERON no se conecta a nada; la
  * sesión se renueva, y la licencia se vuelve a comprobar, cuando hace falta para jugar.
  */
 public final class Accounts {

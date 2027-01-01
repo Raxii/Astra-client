@@ -26,7 +26,7 @@ final class GameCheck {
     }
 
     public static void main(String[] args) throws Exception {
-        AppPaths paths = AppPaths.forCurrentUser("ASTRAL");
+        AppPaths paths = AppPaths.forCurrentUser("AZKERON");
         paths.createRoot();
         Downloader downloader = new Downloader(HttpClient.newBuilder()
                 .followRedirects(HttpClient.Redirect.NORMAL).build());
@@ -245,7 +245,7 @@ final class GameCheck {
                         || log.contains("OpenAL initialized");
                 boolean mod = !game.version().kaldrun() || log.contains("Cliente iniciado con");
                 if (loaded && mod && window) {
-                    System.out.println("ARRANCA " + game.version() + (game.version().kaldrun() ? " con ASTRAL" : ""));
+                    System.out.println("ARRANCA " + game.version() + (game.version().kaldrun() ? " con AZKERON" : ""));
                     return true;
                 }
                 if (process.waitFor(500, TimeUnit.MILLISECONDS)) {

@@ -11,7 +11,7 @@ import java.util.function.Predicate;
 abstract class InputScreen extends Screen {
 
     InputScreen() {
-        super(Component.literal("ASTRAL"));
+        super(Component.literal("AZKERON"));
     }
 
     abstract void draw(GuiCanvas canvas, int mouseX, int mouseY);

@@ -1,4 +1,4 @@
-"""Genera los cosméticos 3D originales de ASTRAL.
+"""Genera los cosméticos 3D originales de AZKERON.
 
 Uso:  blender --background --factory-startup --python build_cosmetics.py
 
@@ -323,7 +323,7 @@ def main():
         bpy.ops.render.render(write_still=True)
 
         metadata = {
-            "id": cid, "name": name, "description": description, "author": "ASTRAL",
+            "id": cid, "name": name, "description": description, "author": "AZKERON",
             "version": "1.0.0", "category": "decorative", "slot": SLOTS.get(cid, "head"), "anchor": anchor, "file": "model.glb",
             "sha256": hashlib.sha256(model.read_bytes()).hexdigest(), "triangles": triangles,
             "license": "MIT", "published": PUBLISHED,

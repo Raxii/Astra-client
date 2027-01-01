@@ -79,7 +79,7 @@ public final class MainWindow {
     }
 
     private static final Logger LOG = Logger.getLogger("kaldrun.ui");
-    private static final String SIGNED_OUT = "ASTRAL no lee ni guarda tu contraseña.";
+    private static final String SIGNED_OUT = "AZKERON no lee ni guarda tu contraseña.";
 
     final Services services;
     final HostServices host;

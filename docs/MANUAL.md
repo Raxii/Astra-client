@@ -1,11 +1,12 @@
-# Manual de ASTRAL
+# Manual de AZKERON
 
 ## Instalar
 
-1. Abre `ASTRAL-0.7.0-instalador.exe`. No pide permisos de administrador y no necesitas tener Java.
+1. Abre `AZKERON-0.8.0-instalador.exe`. No pide permisos de administrador y no necesitas tener Java.
 2. Windows puede avisar de que el editor es desconocido, porque el programa aún no lleva firma digital. Comprueba que
    lo descargaste de la página del proyecto antes de continuar.
-3. Para actualizar, abre el instalador nuevo encima. Conserva tus perfiles, mundos y ajustes.
+3. Para actualizar, abre el instalador nuevo encima. Conserva tus perfiles, mundos y ajustes, también si tenías una versión con el
+   nombre anterior, ASTRAL. En ese caso, cierra antes ASTRAL y Minecraft.
 
 Requisitos: Windows 10 u 11 de 64 bits.
 
@@ -15,14 +16,14 @@ Requisitos: Windows 10 u 11 de 64 bits.
    falta la primera vez.
 2. En **Versiones**, elige una. Las más jugadas salen primero. El HUD y los cosméticos están en 26.3, 1.21.11, 1.21.1 y 1.20.1.
 3. En **Inicio**, elige si quieres el HUD de BedWars, SkyWars o Practice. Si no marcas ninguno, se usa el general.
-4. Pulsa **Jugar**. La primera vez descarga el juego; después lo abre. ASTRAL se cerrará al empezar la partida;
+4. Pulsa **Jugar**. La primera vez descarga el juego; después lo abre. AZKERON se cerrará al empezar la partida;
    puedes cambiarlo en **Ajustes**.
 
 ## Dentro del juego
 
 | Tecla | Qué hace |
 |---|---|
-| Mayús derecha | Abre el menú de ASTRAL. También está arriba a la derecha en el menú principal y en la pausa |
+| Mayús derecha | Abre el menú de AZKERON. También está arriba a la derecha en el menú principal y en la pausa |
 | B, mantenida | Menú de emotes |
 | J | Inicia o detiene el cronómetro |
 
@@ -61,5 +62,5 @@ Los cosméticos y los emotes sólo los ves tú: los demás jugadores todavía no
 
 ## Desinstalar
 
-Desde Configuración de Windows, Aplicaciones. Primero cierra ASTRAL y Minecraft. El desinstalador pregunta si también quieres
-borrar tus datos y dice cuántos mundos perderías. Si eliges **No**, quedan en `%LOCALAPPDATA%\ASTRAL`.
+Desde Configuración de Windows, Aplicaciones. Primero cierra AZKERON y Minecraft. El desinstalador pregunta si también quieres
+borrar tus datos y dice cuántos mundos perderías. Si eliges **No**, quedan en `%LOCALAPPDATA%\AZKERON`.

@@ -31,7 +31,7 @@ final class CleanData {
             try {
                 clean(paths, problems);
             } catch (IOException e) {
-                problems.add(e.getMessage()); // por ejemplo, una carpeta con el mismo nombre que no es de ASTRAL
+                problems.add(e.getMessage()); // por ejemplo, una carpeta con el mismo nombre que no es de AZKERON
             }
         }
         Files.write(report, problems, StandardCharsets.UTF_8);
@@ -42,7 +42,7 @@ final class CleanData {
         if (paths.isOwned()) {
             Optional<InstanceLock> lock = InstanceLock.acquire(paths);
             if (lock.isEmpty()) {
-                problems.add("ASTRAL está abierto. Ciérralo y vuelve a intentarlo.");
+                problems.add("AZKERON está abierto. Ciérralo y vuelve a intentarlo.");
                 return;
             }
             lock.get().close(); // el propio bloqueo es un archivo que hay que borrar

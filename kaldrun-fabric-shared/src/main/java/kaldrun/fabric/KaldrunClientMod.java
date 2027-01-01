@@ -38,7 +38,7 @@ public final class KaldrunClientMod implements ClientModInitializer {
         try {
             client = new KaldrunClient(FabricLoader.getInstance().getConfigDir().resolve("kaldrun"));
         } catch (IOException e) {
-            throw new UncheckedIOException("No se pudo leer la configuración de ASTRAL", e);
+            throw new UncheckedIOException("No se pudo leer la configuración de AZKERON", e);
         }
         host = new MinecraftHost(this);
     }

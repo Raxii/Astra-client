@@ -1,6 +1,6 @@
 package kaldrun.common.ui;
 
-/** Colores del tema oscuro de ASTRAL. Los mismos que dark-theme.css en el launcher. */
+/** Colores del tema oscuro de AZKERON. Los mismos que dark-theme.css en el launcher. */
 final class Palette {
 
     static final int BACKGROUND = 0xF4101115;

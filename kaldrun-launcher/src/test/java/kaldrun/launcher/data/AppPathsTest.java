@@ -48,6 +48,34 @@ class AppPathsTest {
     }
 
     @Test
+    void keepsDataSavedUnderThePreviousName() throws IOException {
+        AppPaths previous = AppPaths.of(localAppData.toString(), "Antes");
+        AppPaths paths = AppPaths.of(localAppData.toString(), "Ahora");
+        previous.createRoot();
+        Files.writeString(previous.root().resolve("mundo"), "x");
+
+        paths.adopt(previous);
+        paths.createRoot();
+
+        assertEquals("x", Files.readString(paths.root().resolve("mundo")));
+        assertTrue(Files.notExists(previous.root()));
+    }
+
+    @Test
+    void leavesThePreviousFolderAloneWhenItIsForeignOrThereIsNewData() throws IOException {
+        AppPaths previous = AppPaths.of(localAppData.toString(), "Antes");
+        AppPaths paths = AppPaths.of(localAppData.toString(), "Ahora");
+        Files.createDirectory(previous.root());
+        paths.adopt(previous);
+        assertTrue(Files.notExists(paths.root()));
+
+        previous.createRoot();
+        paths.createRoot();
+        paths.adopt(previous);
+        assertTrue(previous.isOwned() && paths.isOwned());
+    }
+
+    @Test
     void refusesToAdoptForeignFolder() throws IOException {
         AppPaths paths = AppPaths.of(localAppData.toString(), "P");
         Files.createDirectory(paths.root());

@@ -2,4 +2,4 @@
 
 Para jugar necesitas una cuenta con licencia de Minecraft: Java Edition. Sin ella puedes preparar perfiles, mods, skins y cosméticos.
 
-ASTRAL descarga de Modrinth los mods, texturas y shaders que elijas. Los guarda en su propia carpeta y no modifica otras instalaciones de Minecraft ni la configuración de Windows.
+AZKERON descarga de Modrinth los mods, texturas y shaders que elijas. Los guarda en su propia carpeta y no modifica otras instalaciones de Minecraft ni la configuración de Windows.

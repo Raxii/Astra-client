@@ -51,7 +51,7 @@ final class GameBenchmark {
         List<Scenario> scenarios = List.of(
                 new Scenario("fabric", "Fabric limpio", false, List.of(), null),
                 new Scenario("sodium", "Sodium", false, List.of(PerformanceMod.SODIUM), null),
-                new Scenario("set", "Conjunto ASTRAL", true, all, null),
+                new Scenario("set", "Conjunto AZKERON", true, all, null),
                 new Scenario("competitive", "Competitivo", true, all, Preset.COMPETITIVE),
                 new Scenario("balanced", "Equilibrado", true, all, Preset.BALANCED),
                 new Scenario("quality", "Calidad", true, all, Preset.QUALITY));

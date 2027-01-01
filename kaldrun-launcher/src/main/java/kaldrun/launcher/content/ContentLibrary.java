@@ -105,7 +105,7 @@ public final class ContentLibrary {
     public interface Provided {
         Set<String> projects(Profile profile, GameVersion version) throws IOException;
 
-        /** Minecraft, Fabric y lo que ASTRAL carga siempre: versión por identificador de Fabric. */
+        /** Minecraft, Fabric y lo que AZKERON carga siempre: versión por identificador de Fabric. */
         Map<String, String> base(GameVersion version) throws IOException;
 
         /** Mods de rendimiento que se cargarán en el perfil. */

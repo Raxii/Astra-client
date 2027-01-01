@@ -26,7 +26,7 @@ public class VerifyWindow {
 '@
 [void][VerifyWindow]::SetProcessDPIAware()
 
-$outside = @((Join-Path $env:LOCALAPPDATA 'ASTRAL'), (Join-Path $HOME '.openjfx'))
+$outside = @((Join-Path $env:LOCALAPPDATA 'AZKERON'), (Join-Path $HOME '.openjfx'))
 $existed = @($outside | Where-Object { Test-Path $_ })
 $tempBefore = @(Get-ChildItem $env:TEMP -Force | ForEach-Object Name)
 
@@ -41,11 +41,11 @@ try {
         '--module-path', "`"$install\lib`"", '--module', 'kaldrun.launcher/kaldrun.launcher.Main')
 } finally { $env:LOCALAPPDATA = $previous }
 
-while (-not $app.HasExited -and $app.MainWindowTitle -ne 'ASTRAL' -and $watch.Elapsed.TotalSeconds -lt 30) {
+while (-not $app.HasExited -and $app.MainWindowTitle -ne 'AZKERON' -and $watch.Elapsed.TotalSeconds -lt 30) {
     Start-Sleep -Milliseconds 50
     $app.Refresh()
 }
-if ($app.HasExited -or $app.MainWindowTitle -ne 'ASTRAL') {
+if ($app.HasExited -or $app.MainWindowTitle -ne 'AZKERON') {
     if (-not $app.HasExited) { $app.Kill() }
     throw 'La ventana no llegó a abrirse'
 }
@@ -69,9 +69,9 @@ $image.Save((Join-Path $out 'window.png'))
 [void]$app.CloseMainWindow()
 if (-not $app.WaitForExit(10000)) { $problems += 'El proceso sigue abierto 10 s después de cerrar la ventana'; $app.Kill() }
 
-$log = Get-Content (Join-Path $out 'ASTRAL\logs\launcher.0.log') -Encoding UTF8 -ErrorAction SilentlyContinue
+$log = Get-Content (Join-Path $out 'AZKERON\logs\launcher.0.log') -Encoding UTF8 -ErrorAction SilentlyContinue
 if ($log) { $problems += 'Hay avisos en el registro: ' + ($log | Select-Object -First 4 | Out-String) }
-$catalog = Join-Path $out 'ASTRAL\cache\versions.json'
+$catalog = Join-Path $out 'AZKERON\cache\versions.json'
 $versions = if (Test-Path $catalog) { (Get-Content $catalog -Raw | ConvertFrom-Json).versions.Count } else { 0 }
 Write-Host "Versiones en la lista: $versions"
 if ($versions -lt 100) { $problems += 'La lista de versiones no se descargó' }

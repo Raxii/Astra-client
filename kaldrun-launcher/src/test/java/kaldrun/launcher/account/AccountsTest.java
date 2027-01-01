@@ -46,7 +46,7 @@ class AccountsTest {
         accounts = open();
     }
 
-    /** Como al abrir ASTRAL: sólo sabe lo que haya en el disco. */
+    /** Como al abrir AZKERON: sólo sabe lo que haya en el disco. */
     private Accounts open() {
         return new Accounts(HttpClient.newHttpClient(), new AuthEndpoints(server.url("/authorize"), server.url("/fin"), server.url("/device"), server.url("/token"),
                 server.url("/xbl"), server.url("/xsts"), server.url("/mc")), folder.resolve("account.dat"));

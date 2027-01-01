@@ -1,6 +1,6 @@
 # Identidad y sistema de diseño
 
-ASTRAL se ve sobrio: blanco o negro, mucho espacio vacío y un solo color de acento. Lo espacial se limita al
+AZKERON se ve sobrio: blanco o negro, mucho espacio vacío y un solo color de acento. Lo espacial se limita al
 isotipo y a la escena de Inicio; las demás pantallas no llevan fondos.
 
 ## Isotipo
@@ -62,7 +62,7 @@ cambia el isotipo hay que volver a ejecutarlo, y también `.\scripts\build.ps1 :
 
 ## Nombre
 
-Se escribe siempre **ASTRAL**, en mayúsculas y sin «Client». `kaldrun` es sólo el nombre interno del código.
+Se escribe siempre **AZKERON**, en mayúsculas y sin «Client». `kaldrun` es sólo el nombre interno del código.
 
 ## Imágenes de Inicio
 

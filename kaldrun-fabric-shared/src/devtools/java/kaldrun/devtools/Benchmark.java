@@ -12,7 +12,7 @@ import java.util.Locale;
 
 /**
  * Dos tramos iguales en todas las ejecuciones: girar sobre una isla con 60 criaturas y volar 300 bloques. Mide cada
- * cuadro. No usa ninguna clase de ASTRAL para poder medir también el juego sin él.
+ * cuadro. No usa ninguna clase de AZKERON para poder medir también el juego sin él.
  */
 final class Benchmark implements DevTools.Script {
 

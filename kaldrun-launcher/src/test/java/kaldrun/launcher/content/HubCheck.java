@@ -41,7 +41,7 @@ final class HubCheck {
     }
 
     public static void main(String[] args) throws Exception {
-        AppPaths paths = AppPaths.forCurrentUser("ASTRAL");
+        AppPaths paths = AppPaths.forCurrentUser("AZKERON");
         paths.createRoot();
         s = new Services(BuildInfo.load(), paths);
         s.catalog.refresh();

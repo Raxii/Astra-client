@@ -17,6 +17,9 @@ import java.util.logging.SimpleFormatter;
 /** Punto de entrada. Prepara la carpeta de datos antes de que JavaFX o JNA escriban nada en disco. */
 public final class Main {
 
+    /** Nombre de la carpeta de datos hasta la versión 0.7.0. */
+    private static final String PREVIOUS_DIR = "ASTRAL";
+
     /** Tres archivos de 512 KB como máximo. */
     private static final int LOG_BYTES = 512 * 1024;
     private static final int LOG_FILES = 3;
@@ -32,6 +35,7 @@ public final class Main {
             if (args.length == 2 && args[0].equals(CleanData.OPTION)) {
                 System.exit(CleanData.run(paths, Path.of(args[1])));
             }
+            paths.adopt(AppPaths.forCurrentUser(PREVIOUS_DIR));
             paths.createRoot();
             Optional<InstanceLock> lock = InstanceLock.acquire(paths);
             if (lock.isEmpty()) {

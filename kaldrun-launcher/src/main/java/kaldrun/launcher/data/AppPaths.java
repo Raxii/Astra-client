@@ -104,6 +104,22 @@ public final class AppPaths {
         return Files.isRegularFile(marker(), LinkOption.NOFOLLOW_LINKS);
     }
 
+    /**
+     * Conserva los datos guardados con un nombre anterior del programa: renombra su carpeta si aún no hay una nueva.
+     * Si está en uso falla sin tocar nada, porque empezar con una carpeta vacía ocultaría los mundos del usuario.
+     */
+    public void adopt(AppPaths previous) throws IOException {
+        if (Files.exists(root, LinkOption.NOFOLLOW_LINKS) || !previous.isOwned()) {
+            return;
+        }
+        try {
+            Files.move(previous.root, root);
+        } catch (IOException e) {
+            throw new IOException("Cierra Minecraft y " + previous.root.getFileName()
+                    + ", el nombre anterior del programa, y vuelve a intentarlo.", e);
+        }
+    }
+
     Path marker() {
         return root.resolve(MARKER_NAME);
     }

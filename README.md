@@ -1,11 +1,11 @@
-# ASTRAL
+# AZKERON
 
 Launcher y cliente PvP para Minecraft Java Edition, con cosméticos propios. Gratuito, sin
 publicidad y de código abierto.
 
 ## Descargar
 
-**[Descargar ASTRAL para Windows](https://github.com/Raxii/Astra-client/releases/latest)** (10 u 11 de 64 bits). Abre el archivo
+**[Descargar AZKERON para Windows](https://github.com/Raxii/Azkeron/releases/latest)** (10 u 11 de 64 bits). Abre el archivo
 `-instalador.exe`; no hace falta tener Java ni permisos de administrador. Para jugar necesitas una cuenta con licencia de Minecraft: Java
 Edition.
 
@@ -13,7 +13,9 @@ El instalador no lleva firma digital, así que Windows puede avisar de un editor
 comprobarlo.
 
 Ten en cuenta que el inicio de sesión usa el [identificador del launcher oficial](docs/AUTENTICACION.md), que Microsoft no ha autorizado para
-ASTRAL, y que este proyecto **no tiene relación con [Astral Client](https://www.astralclient.fun/)** ([detalles](docs/NOMBRES.md)).
+AZKERON.
+
+Hasta la versión 0.7.0 se llamaba ASTRAL. Al actualizar se conservan la cuenta, los perfiles y los mundos ([por qué cambió](docs/NOMBRES.md)).
 
 Para usarlo, empieza por el [manual](docs/MANUAL.md).
 
@@ -54,7 +56,7 @@ El launcher ofrece las 105 versiones publicadas, de la 1.0 a la más reciente, c
 
 | Etiqueta | Qué incluye |
 |---|---|
-| Con ASTRAL | Fabric y el mod ASTRAL: 26.3, 1.21.11, 1.21.1 y 1.20.1 |
+| Con AZKERON | Fabric y el mod AZKERON: 26.3, 1.21.11, 1.21.1 y 1.20.1 |
 | Fabric | Fabric, para añadir tus propios mods: desde la 1.14 |
 | Sin mods | Minecraft original: anteriores a la 1.14 |
 

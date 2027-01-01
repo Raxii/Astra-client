@@ -24,7 +24,7 @@ final class VersionsPage {
     private static final double ROW_HEIGHT = 44;
 
     private enum Filter {
-        ALL("Todas"), KALDRUN("Con ASTRAL"), FABRIC("Con Fabric"), VANILLA("Sin mods");
+        ALL("Todas"), KALDRUN("Con AZKERON"), FABRIC("Con Fabric"), VANILLA("Sin mods");
 
         final String title;
 
@@ -108,7 +108,7 @@ final class VersionsPage {
 
     /** Qué se instala con esa versión. */
     static String contents(GameVersion version) {
-        return version.kaldrun() ? "ASTRAL y Fabric" : version.fabric() ? "Fabric" : "Sin mods";
+        return version.kaldrun() ? "AZKERON y Fabric" : version.fabric() ? "Fabric" : "Sin mods";
     }
 
     private void applyFilter() {

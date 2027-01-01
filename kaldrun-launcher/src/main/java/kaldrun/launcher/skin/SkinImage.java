@@ -113,7 +113,7 @@ public final class SkinImage {
         }
     }
 
-    /** Punto de partida propio de ASTRAL: un maniquí liso que se ve bien desde el principio. */
+    /** Punto de partida propio de AZKERON: un maniquí liso que se ve bien desde el principio. */
     public static SkinImage template(boolean slim) {
         SkinImage skin = new SkinImage(new int[SIZE * SIZE]);
         for (SkinModel.Box box : SkinModel.boxes(slim)) {

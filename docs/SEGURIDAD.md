@@ -2,10 +2,10 @@
 
 ## Cuentas
 
-- La contraseña se escribe en la página de Microsoft, en una ventana privada de Edge WebView2 o en el navegador. ASTRAL no la lee ni la guarda. Nunca se escriben
+- La contraseña se escribe en la página de Microsoft, en una ventana privada de Edge WebView2 o en el navegador. AZKERON no la lee ni la guarda. Nunca se escriben
   tokens en los registros.
 - Para recordar la cuenta se guarda un token de renovación cifrado por Windows para el usuario actual. **Cerrar sesión** lo borra.
-- El identificador de la aplicación es el del launcher oficial, que no pertenece a ASTRAL.
+- El identificador de la aplicación es el del launcher oficial, que no pertenece a AZKERON.
 - Sin una licencia comprobada no se puede jugar. Sin Internet se admite la cuenta recordada, cuya licencia ya se comprobó en ese equipo. No hay cuentas ni identificadores inventados.
 
 Detalles en [AUTENTICACION.md](AUTENTICACION.md).
@@ -20,7 +20,7 @@ Detalles en [AUTENTICACION.md](AUTENTICACION.md).
 
 ## Archivos del equipo
 
-- Todo está en `%LOCALAPPDATA%\ASTRAL`. El borrado sólo actúa en una carpeta con la marca del programa, no sigue enlaces y
+- Todo está en `%LOCALAPPDATA%\AZKERON`. El borrado sólo actúa en una carpeta con la marca del programa, no sigue enlaces y
   comprueba el resultado. Hay más en [ARQUITECTURA.md](ARQUITECTURA.md#carpeta-de-datos).
 - No hay servicios, tareas programadas ni procesos en segundo plano, y no se cambia la configuración de Windows.
 

@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 abstract class VersionButton extends AbstractButton {
 
     VersionButton(int x, int y, int width, int height) {
-        super(x, y, width, height, Component.literal("ASTRAL"));
+        super(x, y, width, height, Component.literal("AZKERON"));
     }
 
     abstract void press();

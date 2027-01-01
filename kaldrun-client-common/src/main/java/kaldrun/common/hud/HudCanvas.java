@@ -13,7 +13,7 @@ public interface HudCanvas {
 
     int textWidth(String text);
 
-    /** Letra de ASTRAL, para los menús. */
+    /** Letra de AZKERON, para los menús. */
     void label(String text, int x, int y, int color, boolean strong);
 
     int labelWidth(String text, boolean strong);

@@ -40,6 +40,10 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 ; Una actualización no debe mezclar bibliotecas de dos versiones.
 Type: filesandordirs; Name: "{app}\app"
 Type: filesandordirs; Name: "{app}\runtime"
+; Hasta la 0.7.0 se llamaba ASTRAL. Sólo si esa versión está en esta carpeta: otro programa podría usar el mismo nombre.
+Type: files; Name: "{autoprograms}\ASTRAL.lnk"; Check: HasPreviousName
+Type: files; Name: "{autodesktop}\ASTRAL.lnk"; Check: HasPreviousName
+Type: files; Name: "{app}\ASTRAL.exe"
 
 [Files]
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
@@ -62,6 +66,11 @@ es.Left=La desinstalación no es completa. Quedan archivos en:%n%1
 en.Left=The uninstall is not complete. Files remain in:%n%1
 
 [Code]
+function HasPreviousName: Boolean;
+begin
+  Result := FileExists(ExpandConstant('{app}\ASTRAL.exe'));
+end;
+
 function DataFolder: String;
 begin
   Result := GetEnv('LOCALAPPDATA') + '\{#AppDir}';

@@ -11,14 +11,14 @@ optimizaciones, shaders, texturas, Skin Studio y cosméticos.
 
 Si el equipo no tiene Edge WebView2, que Windows 11 ya trae, se abre el navegador con un código puesto.
 
-Sólo hace falta la primera vez: **ASTRAL recuerda la cuenta** hasta que pulses **Cerrar sesión**. La contraseña se escribe en la página de
-Microsoft; ASTRAL no la lee ni la guarda.
+Sólo hace falta la primera vez: **AZKERON recuerda la cuenta** hasta que pulses **Cerrar sesión**. La contraseña se escribe en la página de
+Microsoft; AZKERON no la lee ni la guarda.
 
 ## Cómo se recuerda
 
 - En `config\account.dat` se guardan el nombre de jugador y un token de renovación, cifrados por Windows (DPAPI) para tu usuario. El archivo
   no sirve en otro equipo ni con otro usuario. Un programa malicioso que se ejecute con tu usuario sí podría descifrarlo.
-- Al abrir ASTRAL no se conecta a nada. Al pulsar **Jugar** o **Reparar** se renueva la sesión si hace falta y se vuelve a comprobar la licencia.
+- Al abrir AZKERON no se conecta a nada. Al pulsar **Jugar** o **Reparar** se renueva la sesión si hace falta y se vuelve a comprobar la licencia.
 - Si no hay Internet, **Jugar** abre el juego sin conexión, para un solo jugador. Sólo con la cuenta recordada, que existe porque antes se
   comprobó su licencia, y con versiones ya descargadas. Si Microsoft o Minecraft rechazan la cuenta, no se juega.
 - Sin Internet la cuenta no se olvida. Si Microsoft rechaza el token, por ejemplo tras cambiar la contraseña o pasar mucho tiempo sin
@@ -34,17 +34,17 @@ el que usa NorteStudios a través de la biblioteca `msmc`. No hace falta registr
 
 Lo que implica:
 
-- El registro es de Microsoft, no de ASTRAL. Microsoft muestra «Minecraft» como programa que pide el acceso.
-- Microsoft no lo ha autorizado para ASTRAL y puede bloquear esta vía en cualquier momento. Conviene revisarlo antes de publicar.
+- El registro es de Microsoft, no de AZKERON. Microsoft muestra «Minecraft» como programa que pide el acceso.
+- Microsoft no lo ha autorizado para AZKERON y puede bloquear esta vía en cualquier momento. Conviene revisarlo antes de publicar.
 
 Está en `account/MicrosoftAuth.java`, en `CLIENT_ID`.
 
 ## La ventana y el código
 
-Este identificador rechaza la vuelta por `http://localhost` (comprobado el 2027-01-01). Quedan dos vías, y ASTRAL tiene las dos:
+Este identificador rechaza la vuelta por `http://localhost` (comprobado el 2027-01-01). Quedan dos vías, y AZKERON tiene las dos:
 
 - **Ventana propia**, como NorteStudios. `platform/WebView2.java` muestra el navegador de Windows en modo privado: no guarda cookies ni
-  historial. ASTRAL sólo mira la dirección de cada página, para saber cuándo ha terminado.
+  historial. AZKERON sólo mira la dirección de cada página, para saber cuándo ha terminado.
 - **Código en el navegador**, si la ventana no se puede abrir.
 
 | Paso | Dirección |

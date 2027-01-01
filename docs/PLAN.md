@@ -21,7 +21,7 @@ El menú del launcher sólo muestra secciones que funcionan. La lista de servido
 | Riesgo | Efecto | Qué hacer |
 |---|---|---|
 | El inicio de sesión usa el identificador del launcher oficial | Microsoft puede bloquearlo o reclamar al publicar | Revisarlo antes de publicar ([detalles](AUTENTICACION.md)) |
-| Ya existe "Astral Client", otro cliente PvP para Fabric | Confusión o reclamación al publicar | Consulta profesional u otro nombre ([detalles](NOMBRES.md)) |
+| El nombre AZKERON sólo tiene una comprobación preliminar | Podría existir una marca no encontrada | Búsqueda en registros de marcas antes de un uso comercial ([detalles](NOMBRES.md)) |
 | Cosméticos o funciones de pago en un mod | Posible incumplimiento de la EULA | Todo gratis; revisión jurídica previa |
 | API de renderizado distinta entre versiones | Código específico por versión | Lógica en `common`, dibujo en cada versión |
 | Archivos bloqueados al desinstalar | Residuos | Informe exacto y reintento, ya probado |
@@ -34,7 +34,7 @@ según [bStats](https://bstats.org/) el 1 de enero de 2027: 26.3 (68.738), 1.21.
 26.4.1 (14.928), 26.1.2 (8.748), 1.21.4 (5.979), 1.8.8 (4.476), 1.21.1 (4.289) y 1.20.1 (4.059). Mide
 servidores, no jugadores.
 
-El responsable del proyecto quiere ASTRAL sólo en las versiones que más se usan. Hay dos cosas distintas:
+El responsable del proyecto quiere AZKERON sólo en las versiones que más se usan. Hay dos cosas distintas:
 
 - **Optimización** (Sodium y los demás mods): ya la instala el launcher donde sus autores la publican. Sodium existe para todas las
   versiones consultadas entre 1.16.5 y 26.4.1; para 1.15.2, 1.14.4 y las que no tienen Fabric, no.
@@ -48,7 +48,7 @@ del código.
 
 El 1 de enero de 2027, en Windows 11, con `gameCheck` (sin cuenta: el juego llega al menú, no a servidores):
 
-| Versión | Llega al menú | ASTRAL cargado | Con todos los mods de rendimiento |
+| Versión | Llega al menú | AZKERON cargado | Con todos los mods de rendimiento |
 |---|---|---|---|
 | 26.3 | Sí | Sí | Sí, también con Iris y un shader, que deja fuera Sodium Extra; ModernFix aún no tiene versión para ella |
 | 1.21.11 | Sí | Sí | Sí, también con Iris y un shader; ModernFix aún no tiene versión para ella |

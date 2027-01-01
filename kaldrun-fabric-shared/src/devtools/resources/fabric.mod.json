@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "kaldrun-devtools",
   "version": "1",
-  "name": "ASTRAL Devtools",
+  "name": "AZKERON Devtools",
   "description": "Capturas y mediciones de desarrollo. No se distribuye.",
   "license": "MIT",
   "environment": "client",

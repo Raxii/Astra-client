@@ -3,15 +3,22 @@
 Consultas del 1 de enero de 2027. Son búsquedas preliminares, no un estudio jurídico: antes de publicar
 hay que consultar USPTO, EUIPO, OMPI y el registro del país de lanzamiento.
 
-## ASTRAL: marca elegida, con un conflicto directo
+## AZKERON: marca elegida
 
-- **Ya existe [Astral Client](https://www.astralclient.fun/), un cliente PvP para Java y Fabric.** Es el mismo tipo de producto
-  para el mismo público, así que la confusión es muy probable aunque aquí se omita «Client».
-- «Astral» es además una palabra común que usan muchas marcas, y por eso es difícil de proteger.
+Palabra inventada, elegida el 1 de enero de 2027. Empieza por A para conservar el isotipo. Resultado de la búsqueda:
 
-La especificación del proyecto pide no publicar con un nombre en conflicto. **Se puede usar durante el desarrollo; antes
-de publicar** hay que consultar a un profesional o elegir otro. La marca visible y la carpeta de datos se cambian en
-dos líneas de `gradle.properties`, aunque algunos textos y el isotipo también la llevan.
+- Ningún juego, cliente, launcher, mod, empresa ni marca con ese nombre en la web, Modrinth, Steam ni los repositorios de GitHub.
+- `azkeron.com`, `.net`, `.gg` y `azkeronclient.com` no estaban registrados.
+- En GitHub hay un usuario `Azkeron` sin repositorios públicos.
+- Parecidos más cercanos: [Arkheron](https://www.gamespot.com/articles/everything-to-know-about-arkheron/1100-6534802/), un videojuego, y
+  [Ashkeron!](https://en.wikipedia.org/wiki/Ashkeron!), una aventura de texto de 1985. Ninguno es de Minecraft.
+
+No se han consultado los registros de marcas.
+
+## ASTRAL: nombre hasta la 0.7.0
+
+Retirado porque **ya existe [Astral Client](https://www.astralclient.fun/), un cliente PvP para Java y Fabric**: el mismo tipo de producto para el
+mismo público. Además, «Astral» es una palabra común que usan muchas marcas.
 
 ## Kaldrun: nombre anterior, ahora sólo interno
 
@@ -30,6 +37,8 @@ dos líneas de `gradle.properties`, aunque algunos textos y el isotipo también 
 | Korvane, Tarkel | Sin conflictos en la primera búsqueda; falta la búsqueda exacta |
 | Pyrelance | Personaje de Wizard101 y producto industrial |
 | Velkora | Parecido a la marca de videojuegos VYLKORA 7 |
+| Azrakon | Descartado: muy parecido a [Azradon](https://azradon.to/), un juego en línea, y a [Azyron Client](https://github.com/ecvrakamanescript/AzyronClient), un cliente de Minecraft |
+| Arkzeron | Descartado: a una letra de Arkheron |
 | Duskrift | Descartado: [estudio de videojuegos](https://x.com/duskriftgames) |
 | Fenrook, Obryx, Quarzen | Descartados: negocios activos |
 

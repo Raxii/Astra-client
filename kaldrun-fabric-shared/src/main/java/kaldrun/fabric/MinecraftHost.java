@@ -45,7 +45,7 @@ public final class MinecraftHost implements UiHost {
     @Override
     public void open(UiScreen screen) {
         Screen current = GameAccess.screen(Minecraft.getInstance());
-        // De un menú de ASTRAL a otro se conserva desde dónde se entró.
+        // De un menú de AZKERON a otro se conserva desde dónde se entró.
         Screen previous = current instanceof GameScreen kaldrun ? kaldrun.previous() : current;
         GameAccess.setScreen(new GameScreen(screen, mod, previous));
     }

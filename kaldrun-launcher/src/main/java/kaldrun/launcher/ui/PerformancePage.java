@@ -276,7 +276,7 @@ final class PerformancePage {
                 .resolve("kaldrun").resolve("last-session.json"), JsonObject.class);
         if (session.isEmpty() || !session.get().has("average")) {
             return Ui.section("Última partida", Ui.paragraph(version.kaldrun() ? "Aparecerá cuando juegues al menos medio minuto."
-                    : "Sólo se mide en las versiones que incluyen el cliente ASTRAL.", "muted"));
+                    : "Sólo se mide en las versiones que incluyen el cliente AZKERON.", "muted"));
         }
         JsonObject s = session.get();
         GridPane facts = new GridPane();
@@ -307,7 +307,7 @@ final class PerformancePage {
         List<Node> nodes = new ArrayList<>(List.of(facts));
         if (hardware.gpus().size() > 1) {
             nodes.add(Ui.paragraph("Con dos gráficas, Windows decide cuál usa el juego. Puedes ver la elegida dentro de Minecraft, en "
-                    + "el menú de ASTRAL, Rendimiento.", "muted", "small"));
+                    + "el menú de AZKERON, Rendimiento.", "muted", "small"));
         }
         return Ui.section("Tu equipo", nodes.toArray(Node[]::new));
     }

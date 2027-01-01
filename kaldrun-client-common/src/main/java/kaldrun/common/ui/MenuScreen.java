@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/** Menú de ASTRAL dentro del juego: módulos, configuraciones, cosméticos y emotes. */
+/** Menú de AZKERON dentro del juego: módulos, configuraciones, cosméticos y emotes. */
 public final class MenuScreen extends UiScreen {
 
     public enum Tab { MODULES, PRESETS, COSMETICS, EMOTES, GRAPHICS, PERFORMANCE }
@@ -78,7 +78,7 @@ public final class MenuScreen extends UiScreen {
         g.side(left, top, SIDE, panelHeight);
         g.fill(left + SIDE, top, 1, panelHeight, Palette.BORDER);
         g.icon(HudCanvas.Icon.LOGO, left + PAD - 1, top + PAD - 3, 14, 0xFFFFFFFF);
-        g.label("ASTRAL", left + PAD + 18, top + PAD, Palette.TEXT, true);
+        g.label("AZKERON", left + PAD + 18, top + PAD, Palette.TEXT, true);
 
         int y = top + 30;
         for (Tab t : Tab.values()) {

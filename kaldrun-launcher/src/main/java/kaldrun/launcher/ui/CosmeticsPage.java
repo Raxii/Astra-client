@@ -65,7 +65,7 @@ final class CosmeticsPage {
         VBox content = new VBox();
         if (!supported) {
             content.getChildren().add(Ui.row(Ui.label("El perfil «" + profile.name() + "» usa Minecraft " + profile.minecraftVersion()
-                    + ", que todavía no incluye el cliente ASTRAL.", "muted"), Ui.button("Elegir otro perfil", () -> window.show(MainWindow.Page.PROFILES))));
+                    + ", que todavía no incluye el cliente AZKERON.", "muted"), Ui.button("Elegir otro perfil", () -> window.show(MainWindow.Page.PROFILES))));
         } else {
             window.attempt("No se pudo leer el armario", () -> {
                 JsonObject wardrobe = JsonFiles.read(wardrobeFile, JsonObject.class).orElseGet(JsonObject::new);
@@ -81,7 +81,7 @@ final class CosmeticsPage {
                 return null;
             });
         }
-        return Ui.page("Cosméticos", "Son originales de ASTRAL y gratuitos. Por ahora sólo los ves tú: compartirlos con otros "
+        return Ui.page("Cosméticos", "Son originales de AZKERON y gratuitos. Por ahora sólo los ves tú: compartirlos con otros "
                 + "jugadores necesita un servidor propio.", content);
     }
 
@@ -161,7 +161,7 @@ final class CosmeticsPage {
     private void save(Path file, JsonObject json) {
         window.attempt("No se pudo guardar", () -> {
             if (window.services.launcher.isRunning()) {
-                throw new IOException("Minecraft está abierto. Cámbialo desde su menú de ASTRAL.");
+                throw new IOException("Minecraft está abierto. Cámbialo desde su menú de AZKERON.");
             }
             json.addProperty("format", 1);
             JsonFiles.write(file, json);

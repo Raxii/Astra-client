@@ -2,6 +2,13 @@
 
 El launcher y el cliente Fabric tienen versiones independientes.
 
+## 0.8.0, 1 de enero de 2027
+
+### Launcher 0.8.0 y cliente 0.6.0
+- El programa pasa a llamarse **AZKERON**, porque ya existe Astral Client, otro cliente PvP. El isotipo no cambia.
+- Al actualizar se conservan la cuenta, los perfiles y los mundos: la carpeta de datos `ASTRAL` pasa a ser `AZKERON`. El instalador quita
+  los accesos directos anteriores.
+
 ## 0.7.0, 1 de enero de 2027
 
 ### Launcher 0.7.0

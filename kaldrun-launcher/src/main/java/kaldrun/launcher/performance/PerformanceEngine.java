@@ -51,7 +51,7 @@ public final class PerformanceEngine implements ContentLibrary.Provided {
     public record Update(ModSet next, List<String> changes) {
     }
 
-    /** Los archivos que ASTRAL carga siempre en una versión. */
+    /** Los archivos que AZKERON carga siempre en una versión. */
     public interface OwnMods {
         List<Path> find(GameVersion version) throws IOException;
     }
@@ -63,7 +63,7 @@ public final class PerformanceEngine implements ContentLibrary.Provided {
     private final OwnMods ownMods;
     private final BooleanSupplier gameRunning;
 
-    /** @param ownMods archivos ya descargados que ASTRAL carga siempre en esa versión */
+    /** @param ownMods archivos ya descargados que AZKERON carga siempre en esa versión */
     public PerformanceEngine(AppPaths paths, Downloader downloader, Modrinth modrinth, String loaderVersion,
                              OwnMods ownMods, BooleanSupplier gameRunning) {
         this.paths = paths;

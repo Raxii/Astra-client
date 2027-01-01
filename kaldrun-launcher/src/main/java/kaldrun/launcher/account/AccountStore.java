@@ -13,7 +13,7 @@ import java.util.logging.Logger;
 
 /**
  * La cuenta recordada. Windows la cifra (DPAPI) para el usuario actual: el archivo no sirve en otro equipo ni con otro usuario.
- * La contraseña no está, porque ASTRAL nunca la recibe.
+ * La contraseña no está, porque AZKERON nunca la recibe.
  */
 final class AccountStore {
 

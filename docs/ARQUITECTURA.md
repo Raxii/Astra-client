@@ -51,7 +51,7 @@ la carpeta `client`, así que cada uno se actualiza por separado (`launcher_vers
 
 ## Carpeta de datos
 
-Todo vive en `%LOCALAPPDATA%\ASTRAL\`; el juego aislado, en `Game\`. `AppPaths` es la única
+Todo vive en `%LOCALAPPDATA%\AZKERON\`; el juego aislado, en `Game\`. `AppPaths` es la única
 fuente de rutas: valida el nombre, exige que la carpeta cuelgue directamente de `%LOCALAPPDATA%` y
 escribe una marca de propiedad. Si ya existe una carpeta ajena con ese nombre, se niega a usarla.
 
@@ -77,7 +77,7 @@ escribe una marca de propiedad. Si ya existe una carpeta ajena con ese nombre, s
 
 `scripts/installer.ps1` crea un Java reducido con `jlink`, lo empaqueta con `jpackage` y genera el EXE con Inno Setup. Se
 instala sólo para el usuario, sin permisos de administrador. Para borrar los datos, el desinstalador ejecuta
-`ASTRAL.exe --clean-data`, que usa `DataCleaner`: así las reglas de borrado están en un solo sitio.
+`AZKERON.exe --clean-data`, que usa `DataCleaner`: así las reglas de borrado están en un solo sitio.
 
 ## Decisiones
 
